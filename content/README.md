@@ -11,6 +11,7 @@ Everything people read, and every fact the app shows, lives here. Edit these fil
 | `readiness.yaml` | The loan-ready checklist (Documented / Self-reported / Not yet) and next steps |
 | `collateral.yaml` | Collateral help: DBJ's guarantee and things owners could offer |
 | `lessons.yaml` | Short lessons (about 2 minutes each) with a quick check question and sources |
+| `options.yaml` | "My options" wording: the "why it could fit" lines, get formal, grants, collateral help, lenders |
 | `financials.yaml` | "My money": wording, sales and cost lines per kind of business, for the owner's draft financials |
 | `support.yaml` | Local help: real Jamaican programmes and offices, by topic, with sources |
 | `guide-rules.md` | How the AI helper behaves, in plain English |

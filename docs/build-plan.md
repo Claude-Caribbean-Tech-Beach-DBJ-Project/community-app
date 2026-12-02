@@ -16,7 +16,7 @@ Each milestone ends with something Ryan can open on his phone. Commit and deploy
 
 ## Status (Dec 2, 2026)
 
-Built and live: Milestone 0, Milestone 1 (My loan-ready file), the **lender summary** (Milestone 3's one-page PDF), **Learn the basics + Local help** (new), and the **AI coach** (part of Milestone 4), and **My money** (guided draft financials: monthly in & out, 12-month cash flow, owns & owes, payment check; page 2 of the lender summary). Still to do: Milestone 2 (My options: matching programmes and lenders by parish), the AI helper's photo reading and plan drafting, and Milestone 5.
+Built and live: Milestone 0, Milestone 1 (My loan-ready file), the **lender summary** (Milestone 3's one-page PDF), **Learn the basics + Local help** (new), and the **AI coach** (part of Milestone 4), and **My money** (guided draft financials: monthly in & out, 12-month cash flow, owns & owes, payment check; page 2 of the lender summary). Also built: **Milestone 2, My options** (`/options`: get formal first, up to 3 possible fits with reasons from the owner's answers, collateral help, grants; lenders by parish; "the option I'm asking about" on the summary; `/lenders`). Still to do: the AI helper's photo reading and plan drafting, and Milestone 5.
 
 ## Milestone 1: My loan-ready file
 
