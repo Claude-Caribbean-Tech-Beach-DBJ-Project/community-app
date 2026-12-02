@@ -1,0 +1,70 @@
+# DRAFT. One question per screen. Ids are used by the matching rules; change the words freely, not the ids.
+questions:
+  - id: parish
+    ask: "Which parish is your business in?"
+    type: parish # list comes from lenders.yaml → parishes
+
+  - id: sector
+    ask: "What kind of business is it?"
+    choices:
+      - { id: agriculture, label: "Farming or fishing" }
+      - { id: agro_processing, label: "Food or agro-processing" }
+      - { id: manufacturing, label: "Making products (manufacturing)" }
+      - { id: health, label: "Health or wellness" }
+      - { id: creative, label: "Creative: music, film, fashion, design, entertainment" }
+      - { id: tourism, label: "Tourism or hospitality" }
+      - { id: distribution, label: "Shop, wholesale or distribution" }
+      - { id: services, label: "Other services" }
+      - { id: other, label: "Something else" }
+
+  - id: stage
+    ask: "How long have you been trading?"
+    choices:
+      - { id: idea, label: "Not started yet" }
+      - { id: under_1, label: "Less than 1 year" }
+      - { id: "1_3", label: "1 to 3 years" }
+      - { id: over_3, label: "More than 3 years" }
+
+  - id: revenue
+    ask: "Roughly how much does the business bring in a year?"
+    help: "A rough guess is fine."
+    choices:
+      - { id: under_5m, label: "Under J$5 million" }
+      - { id: "5m_50m", label: "J$5–50 million" }
+      - { id: "50m_425m", label: "J$50–425 million" }
+      - { id: over_425m, label: "Over J$425 million" }
+
+  - id: purpose
+    ask: "What do you need the money for?"
+    choices:
+      - { id: equipment, label: "Equipment or machinery" }
+      - { id: stock, label: "Stock or working capital" }
+      - { id: repairs, label: "Repairs after damage" }
+      - { id: expand, label: "Growing or a new market" }
+      - { id: refinance, label: "Easing an existing loan" }
+      - { id: start, label: "Starting up" }
+      - { id: digital, label: "Going digital" }
+
+  - id: hurricane
+    ask: "Was your business affected by Hurricane Melissa?"
+    choices:
+      - { id: badly, label: "Yes, badly disrupted" }
+      - { id: some, label: "Yes, some damage or lost sales" }
+      - { id: no, label: "No" }
+
+  - id: amount
+    ask: "About how much do you need?"
+    choices:
+      - { id: under_1m, label: "Under J$1 million" }
+      - { id: "1m_5m", label: "J$1–5 million" }
+      - { id: "5m_30m", label: "J$5–30 million" }
+      - { id: "30m_50m", label: "J$30–50 million" }
+      - { id: over_50m, label: "Over J$50 million" }
+
+  - id: collateral
+    ask: "Do you have collateral (property, vehicle or savings) you could offer?"
+    choices:
+      - { id: yes, label: "Yes" }
+      - { id: some, label: "Some" }
+      - { id: no, label: "No" }
+      - { id: unsure, label: "Not sure what that means" }
