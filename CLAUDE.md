@@ -76,9 +76,13 @@ Keep dependencies few.
 
 ## Current milestone
 
-**Milestone 1: My loan-ready file** (planning). See `docs/build-plan.md`.
+**Milestone 1: My loan-ready file**: built and tested in the preview. Still to do: Ryan's "done when" test on his phone via Vercel. Next: Milestone 2 (My options).
 
-Milestone 0 is built: Next.js + TypeScript + Tailwind, `lib/content.ts` loads `content/`, and the home page reads `site.yaml`. Still to confirm: the Vercel address opens on Ryan's phone.
+- Screens: `/start` (questions), `/file/guide` (coach-style walk-through), `/file` (My file).
+- Logic in `lib/readiness.ts` (tested in `tests/`). The file lives on the phone (`lib/storage.ts`, IndexedDB), shared by all screens through `lib/useLoanFile.ts`.
+- Coaching is built fresh for this app (no PSB code, no named character; Ryan's decision, Dec 2).
+
+Milestone 0 is built. Still to confirm: the Vercel address opens on Ryan's phone.
 
 Note: the local dev server reads `content/` once at start. After editing content, restart the preview to see the change (Vercel rebuilds on every push).
 

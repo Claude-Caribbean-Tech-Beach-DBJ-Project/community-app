@@ -7,7 +7,8 @@ home:
   intro: "Check what lenders ask for, gather it step by step, and see your honest options for a loan or grant. Leave with a one-page summary to take to any DBJ partner lender."
   start_button: "Start my loan-ready file"
   time: "About 5 minutes to start. No sign-up. Your file stays on this phone."
-  coming_soon: "Coming soon. We're building this now." # shown until Milestone 1 is live
+  continue_button: "Continue my file" # shown instead when they've already started
+  coming_soon: "Coming soon. We're building this now." # no longer shown (Milestone 1 is live)
 
 disclaimer: >-
   A community project built at the Claude Community workshop at TechBeach.

@@ -16,6 +16,7 @@ export type SiteContent = {
     headline: string;
     intro: string;
     start_button: string;
+    continue_button: string;
     time: string;
     coming_soon: string;
   };
