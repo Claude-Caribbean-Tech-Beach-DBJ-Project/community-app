@@ -29,6 +29,7 @@ export type SiteContent = {
   learn: LearnWords;
   help: HelpWords;
   coach: CoachWords;
+  nav: { home: string; file: string; learn: string; coach: string };
   dbj_contact: { name: string; phone: string; email: string; website: string };
 };
 
@@ -48,6 +49,11 @@ export type CoachWords = {
   open_button: string;
   start_over: string;
   not_saved: string;
+  ask_about_button: string;
+  ask_about: string;
+  home_title: string;
+  home_text: string;
+  draft_ready: string;
 };
 
 export type LearnWords = {

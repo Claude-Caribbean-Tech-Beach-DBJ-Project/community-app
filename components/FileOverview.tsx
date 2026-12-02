@@ -6,6 +6,7 @@ import { fill, firstUnanswered, nextSteps, progress, visibleGroups } from "@/lib
 import { helpForItem } from "@/lib/recommend";
 import type { Lesson, ReadinessContent, SupportProgramme } from "@/lib/types";
 import { countProofs, useLoanFile } from "@/lib/useLoanFile";
+import AskCoach from "./AskCoach";
 import ItemAnswer from "./ItemAnswer";
 import { Notice } from "./ui";
 
@@ -16,6 +17,7 @@ type Props = {
   howItWorks: SiteContent["how_it_works"];
   summaryButton: string;
   coachButton: string;
+  coachAsk: { label: string; template: string };
   lessons: Lesson[];
   programmes: SupportProgramme[];
   learnWords: LearnWords;
@@ -31,6 +33,7 @@ export default function FileOverview({
   howItWorks,
   summaryButton,
   coachButton,
+  coachAsk,
   lessons,
   programmes,
   learnWords,
@@ -138,6 +141,11 @@ export default function FileOverview({
                     onRemoveProof={loan.removeProof}
                   />
                 </div>
+                <AskCoach
+                  className="mt-3"
+                  label={coachAsk.label}
+                  question={fill(coachAsk.template, { item: item.label })}
+                />
               </li>
             ))}
           </ul>

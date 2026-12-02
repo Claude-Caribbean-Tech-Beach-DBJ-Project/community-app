@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import type { SiteContent } from "@/lib/content";
 import { COACH_LIMITS, COACH_SIGNAL, type ChatMessage, type CoachProfile } from "@/lib/coach";
 import { fill } from "@/lib/readiness";
-import { useLoanFile } from "@/lib/useLoanFile";
+import { takeCoachDraft, useLoanFile } from "@/lib/useLoanFile";
 
 type Props = { words: SiteContent["coach"]; dbj: { phone: string; website: string } };
 
@@ -14,7 +14,9 @@ type Shown = ChatMessage & { notice?: "resting" | "declined" | "limit" };
 export default function Coach({ words, dbj }: Props) {
   const { file, proofs } = useLoanFile();
   const [messages, setMessages] = useState<Shown[]>([]);
-  const [draft, setDraft] = useState("");
+  // A question from an "Ask the coach about this" button, if any (read once; never sent until Send).
+  const [prefilled] = useState(() => (typeof window === "undefined" ? "" : takeCoachDraft()));
+  const [draft, setDraft] = useState(prefilled);
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -84,7 +86,11 @@ export default function Coach({ words, dbj }: Props) {
         <span className="font-semibold">{words.label}</span> {words.privacy}
       </p>
 
-      {messages.length === 0 && (
+      {prefilled && messages.length === 0 && (
+        <p className="mt-4 rounded-xl bg-brand/10 px-4 py-3 text-sm font-semibold text-brand">{words.draft_ready}</p>
+      )}
+
+      {messages.length === 0 && !prefilled && (
         <div className="mt-6 flex flex-col gap-2">
           {words.starters.map((s) => (
             <button
@@ -126,7 +132,7 @@ export default function Coach({ words, dbj }: Props) {
       <div ref={endRef} />
 
       <form
-        className="sticky bottom-0 mt-6 flex gap-2 bg-background py-3"
+        className="sticky bottom-20 mt-6 flex gap-2 bg-background py-3"
         onSubmit={(e) => {
           e.preventDefault();
           void send(draft);

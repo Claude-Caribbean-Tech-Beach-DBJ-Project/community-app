@@ -17,6 +17,11 @@ export default function Home() {
         <p className="mt-2 text-center text-sm text-muted">{site.home.time}</p>
       </div>
 
+      <Link href="/coach" className="mt-6 block rounded-2xl bg-brand/10 p-4">
+        <span className="block text-lg font-bold text-brand">{site.coach.home_title} →</span>
+        <span className="mt-1 block text-sm leading-relaxed">{site.coach.home_text}</span>
+      </Link>
+
       <nav className="mt-6 flex flex-col gap-2">
         <Link href="/learn" className="min-h-11 font-semibold text-brand underline underline-offset-4">
           {site.learn.home_link} →

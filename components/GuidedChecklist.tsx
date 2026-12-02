@@ -7,6 +7,7 @@ import type { FileWords, UiWords } from "@/lib/content";
 import { fill, progress, visibleGroups } from "@/lib/readiness";
 import type { ChecklistGroup, ChecklistItem, ReadinessContent } from "@/lib/types";
 import { countProofs, useLoanFile } from "@/lib/useLoanFile";
+import AskCoach from "./AskCoach";
 import ItemAnswer from "./ItemAnswer";
 import { Notice, ScreenShell } from "./ui";
 
@@ -16,9 +17,14 @@ type Screen =
   | { kind: "group_done"; group: ChecklistGroup }
   | { kind: "finish" };
 
-type Props = { readiness: ReadinessContent; words: FileWords; ui: UiWords };
+type Props = {
+  readiness: ReadinessContent;
+  words: FileWords;
+  ui: UiWords;
+  coach: { label: string; template: string };
+};
 
-export default function GuidedChecklist({ readiness, words, ui }: Props) {
+export default function GuidedChecklist({ readiness, words, ui, coach }: Props) {
   const loan = useLoanFile();
   const { file, proofs } = loan;
   const [moved, setMoved] = useState<number | null>(null);
@@ -107,6 +113,12 @@ export default function GuidedChecklist({ readiness, words, ui }: Props) {
               onRemoveProof={loan.removeProof}
             />
           </div>
+
+          <AskCoach
+            className="mt-5"
+            label={coach.label}
+            question={fill(coach.template, { item: screen.item.label })}
+          />
 
           <div className="mt-8 flex items-center justify-between gap-3">
             {backButton || <span />}

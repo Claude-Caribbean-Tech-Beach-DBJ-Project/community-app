@@ -80,6 +80,21 @@ const actions = {
   },
 };
 
+/**
+ * A question waiting for the coach (from an "Ask the coach about this" button).
+ * Kept in memory only: never saved, never put in the web address.
+ */
+let coachDraft = "";
+export function setCoachDraft(text: string) {
+  coachDraft = text;
+}
+/** Read the waiting question once, then clear it. */
+export function takeCoachDraft(): string {
+  const text = coachDraft;
+  coachDraft = "";
+  return text;
+}
+
 export type LoanFileState = Snapshot & typeof actions;
 
 export function useLoanFile(): LoanFileState {

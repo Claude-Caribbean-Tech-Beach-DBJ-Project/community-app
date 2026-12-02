@@ -13,6 +13,7 @@ export default function FilePage() {
       <FileOverview readiness={readiness} words={site.file} ui={site.ui} howItWorks={site.how_it_works}
         summaryButton={site.summary.open_button}
         coachButton={site.coach.open_button}
+        coachAsk={{ label: site.coach.ask_about_button, template: site.coach.ask_about }}
         lessons={lessons.lessons}
         programmes={support.programmes}
         learnWords={site.learn}

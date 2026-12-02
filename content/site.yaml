@@ -147,6 +147,18 @@ coach:
   open_button: "Ask the coach"
   start_over: "Clear this chat"
   not_saved: "This chat isn't saved. It's cleared when you leave the page."
+  ask_about_button: "Ask the coach about this"
+  ask_about: "Help me with: {item}. What is it, and what's the easiest way to get it?"
+  home_title: "Stuck? Ask the coach"
+  home_text: "A friendly AI coach that knows your checklist and explains things in plain words."
+  draft_ready: "Your question is ready. Check it, then tap Send."
+
+# The tab bar at the bottom of every page.
+nav:
+  home: "Home"
+  file: "My file"
+  learn: "Learn"
+  coach: "Coach"
 
 results:
   possible_fit: "Possible fit"
