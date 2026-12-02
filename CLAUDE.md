@@ -76,6 +76,10 @@ Keep dependencies few.
 
 ## Current milestone
 
-**Milestone 0: Setup.** Nothing is built yet. This folder holds the plan and draft content.
+**Milestone 1: My loan-ready file** (planning). See `docs/build-plan.md`.
+
+Milestone 0 is built: Next.js + TypeScript + Tailwind, `lib/content.ts` loads `content/`, and the home page reads `site.yaml`. Still to confirm: the Vercel address opens on Ryan's phone.
+
+Note: the local dev server reads `content/` once at start. After editing content, restart the preview to see the change (Vercel rebuilds on every push).
 
 Update this section when the focus changes.
