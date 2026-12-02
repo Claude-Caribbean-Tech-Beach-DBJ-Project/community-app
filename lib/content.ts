@@ -54,6 +54,7 @@ export type FileWords = {
   proof_add: string;
   proof_add_more: string;
   proof_remove: string;
+  proof_pdf: string;
   proof_saving: string;
   proof_too_big: string;
   proof_failed: string;

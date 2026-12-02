@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import FileOverview from "@/components/FileOverview";
+import { Disclaimer, ScreenShell } from "@/components/ui";
+import { readiness, site } from "@/lib/content";
+
+export const metadata: Metadata = { title: `${site.file.title} · ${site.name}` };
+
+export default function FilePage() {
+  return (
+    <ScreenShell>
+      <h1 className="text-3xl font-bold leading-tight">{site.file.title}</h1>
+      <p className="mt-2 leading-relaxed text-muted">{readiness.intro}</p>
+      <FileOverview readiness={readiness} words={site.file} ui={site.ui} howItWorks={site.how_it_works} />
+      <div className="mt-10">
+        <Disclaimer text={site.disclaimer} />
+      </div>
+    </ScreenShell>
+  );
+}

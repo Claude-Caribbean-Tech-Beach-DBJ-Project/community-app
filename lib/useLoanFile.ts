@@ -1,6 +1,8 @@
 "use client";
-// One place for screens to read and change the loan-ready file. Every change is saved on the phone.
-import { useCallback, useEffect, useRef, useState } from "react";
+// One shared copy of the loan-ready file for every screen, saved on the phone on every change.
+// Shared (not per-screen) because Next.js keeps earlier screens alive in the background:
+// a per-screen copy could go stale and overwrite newer answers.
+import { useSyncExternalStore } from "react";
 import {
   addProof as storeProof,
   askToKeepData,
@@ -14,82 +16,72 @@ import {
 } from "./storage";
 import type { ItemChoice, LoanReadyFile } from "./types";
 
-export type LoanFileState = {
+type Snapshot = {
   /** null while the file is being opened. */
   file: LoanReadyFile | null;
   proofs: Proof[];
   /** false if this browser can't store anything (e.g. some private-browsing modes). */
   canSave: boolean;
-  setAnswer: (questionId: string, answerId: string) => void;
-  setItem: (itemId: string, choice: ItemChoice) => void;
-  addProof: (itemId: string, file: File) => Promise<void>;
-  removeProof: (proofId: string) => Promise<void>;
-  startOver: () => Promise<void>;
 };
 
-export function useLoanFile(): LoanFileState {
-  const [file, setFile] = useState<LoanReadyFile | null>(null);
-  const [proofs, setProofs] = useState<Proof[]>([]);
-  const [canSave, setCanSave] = useState(true);
-  const canSaveRef = useRef(true);
+const initial: Snapshot = { file: null, proofs: [], canSave: true };
+let snapshot: Snapshot = initial;
+let loading: Promise<void> | null = null;
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all([loadFile(), loadProofs()])
-      .then(([f, p]) => {
-        if (cancelled) return;
-        setFile(f);
-        setProofs(p);
-        void askToKeepData();
-      })
-      .catch(() => {
-        if (cancelled) return;
-        canSaveRef.current = false;
-        setCanSave(false);
-        setFile(emptyFile());
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+function set(next: Partial<Snapshot>) {
+  snapshot = { ...snapshot, ...next };
+  listeners.forEach((l) => l());
+}
 
-  const update = useCallback((change: (f: LoanReadyFile) => LoanReadyFile) => {
-    setFile((current) => {
-      const next = change(current ?? emptyFile());
-      if (canSaveRef.current) void saveFile(next).catch(() => setCanSave(false));
-      return next;
-    });
-  }, []);
+function ensureLoaded() {
+  if (loading) return;
+  loading = Promise.all([loadFile(), loadProofs()])
+    .then(([file, proofs]) => {
+      set({ file, proofs });
+      void askToKeepData();
+    })
+    .catch(() => set({ file: emptyFile(), canSave: false }));
+}
 
-  const setAnswer = useCallback(
-    (questionId: string, answerId: string) =>
-      update((f) => ({ ...f, answers: { ...f.answers, [questionId]: answerId } })),
-    [update],
-  );
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  ensureLoaded();
+  return () => listeners.delete(listener);
+}
 
-  const setItem = useCallback(
-    (itemId: string, choice: ItemChoice) =>
-      update((f) => ({ ...f, items: { ...f.items, [itemId]: choice } })),
-    [update],
-  );
+function updateFile(change: (f: LoanReadyFile) => LoanReadyFile) {
+  const next = change(snapshot.file ?? emptyFile());
+  set({ file: next });
+  if (snapshot.canSave) void saveFile(next).catch(() => set({ canSave: false }));
+}
 
-  const addProof = useCallback(async (itemId: string, picked: File) => {
+const actions = {
+  setAnswer(questionId: string, answerId: string) {
+    updateFile((f) => ({ ...f, answers: { ...f.answers, [questionId]: answerId } }));
+  },
+  setItem(itemId: string, choice: ItemChoice) {
+    updateFile((f) => ({ ...f, items: { ...f.items, [itemId]: choice } }));
+  },
+  async addProof(itemId: string, picked: File) {
     const proof = await storeProof(itemId, picked);
-    setProofs((p) => [...p, proof]);
-  }, []);
-
-  const removeProof = useCallback(async (proofId: string) => {
+    set({ proofs: [...snapshot.proofs, proof] });
+  },
+  async removeProof(proofId: string) {
     await deleteProof(proofId);
-    setProofs((p) => p.filter((x) => x.id !== proofId));
-  }, []);
+    set({ proofs: snapshot.proofs.filter((p) => p.id !== proofId) });
+  },
+  async startOver() {
+    if (snapshot.canSave) await clearEverything();
+    set({ file: emptyFile(), proofs: [] });
+  },
+};
 
-  const startOver = useCallback(async () => {
-    if (canSaveRef.current) await clearEverything();
-    setFile(emptyFile());
-    setProofs([]);
-  }, []);
+export type LoanFileState = Snapshot & typeof actions;
 
-  return { file, proofs, canSave, setAnswer, setItem, addProof, removeProof, startOver };
+export function useLoanFile(): LoanFileState {
+  const state = useSyncExternalStore(subscribe, () => snapshot, () => initial);
+  return { ...state, ...actions };
 }
 
 /** How many proof files each checklist item has. */

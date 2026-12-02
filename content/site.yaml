@@ -42,6 +42,7 @@ file:
   proof_add: "Add photo or file"
   proof_add_more: "Add another"
   proof_remove: "Remove"
+  proof_pdf: "PDF"
   proof_saving: "Saving…"
   proof_too_big: "That file is too big (over 10 MB). Try a photo instead."
   proof_failed: "Couldn't save that file. Try again, or try a photo."

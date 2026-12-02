@@ -1,0 +1,143 @@
+"use client";
+// "My loan-ready file": progress, next steps, every item, and what happens at the lender.
+import Link from "next/link";
+import type { FileWords, SiteContent, UiWords } from "@/lib/content";
+import { fill, firstUnanswered, nextSteps, progress, visibleGroups } from "@/lib/readiness";
+import type { ReadinessContent } from "@/lib/types";
+import { countProofs, useLoanFile } from "@/lib/useLoanFile";
+import ItemAnswer from "./ItemAnswer";
+import { Notice } from "./ui";
+
+type Props = {
+  readiness: ReadinessContent;
+  words: FileWords;
+  ui: UiWords;
+  howItWorks: SiteContent["how_it_works"];
+};
+
+const linkButton =
+  "flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-lg font-semibold text-white";
+
+export default function FileOverview({ readiness, words, ui, howItWorks }: Props) {
+  const loan = useLoanFile();
+  const { file, proofs } = loan;
+
+  if (!file) return <p className="mt-6 text-muted">{ui.loading}</p>;
+
+  const isEmpty = Object.keys(file.answers).length === 0 && Object.keys(file.items).length === 0;
+  if (isEmpty) {
+    return (
+      <div className="mt-6">
+        <p className="text-lg">{words.empty}</p>
+        <Link href="/start" className={`mt-6 ${linkButton}`}>
+          {words.start}
+        </Link>
+      </div>
+    );
+  }
+
+  const groups = visibleGroups(readiness.groups, file.answers);
+  const items = groups.flatMap((g) => g.items);
+  const proofCounts = countProofs(proofs);
+  const p = progress(items, file, proofCounts);
+  const steps = nextSteps(items, file, proofCounts, readiness.next_steps_count);
+  const resumeAt = firstUnanswered(items, file);
+
+  async function startOver() {
+    if (!window.confirm(words.start_over_confirm)) return;
+    await loan.startOver();
+    window.scrollTo(0, 0);
+  }
+
+  return (
+    <>
+      {!loan.canSave && <Notice>{ui.storage_unavailable}</Notice>}
+
+      <section className="mt-4 rounded-2xl bg-white p-5">
+        <p className="text-2xl font-bold">{fill(words.progress, p)}</p>
+        <div className="mt-3 h-3 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
+          <div className="h-full bg-brand" style={{ width: `${p.total ? (p.ready / p.total) * 100 : 0}%` }} />
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{words.progress_help}</p>
+      </section>
+
+      <section className="mt-6">
+        <h2 className="text-xl font-bold">{words.next_steps_title}</h2>
+        {steps.length === 0 ? (
+          <p className="mt-2 leading-relaxed">{words.all_done}</p>
+        ) : (
+          <ol className="mt-3 flex flex-col gap-3">
+            {steps.map((step, i) => (
+              <li key={step.item.id} className="flex gap-3 rounded-xl bg-white p-4">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
+                  {i + 1}
+                </span>
+                <span className="leading-relaxed">
+                  <a href={`#item-${step.item.id}`} className="font-semibold underline-offset-4 hover:underline">
+                    {step.item.label}
+                  </a>
+                  <br />
+                  {step.kind === "get" ? step.item.next : words.add_proof_step}
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+        <p className="mt-3 text-sm leading-relaxed text-muted">{readiness.help_line}</p>
+        <Link href="/file/guide" className={`mt-5 ${linkButton}`}>
+          {resumeAt ? words.continue_walkthrough : words.redo_walkthrough}
+        </Link>
+      </section>
+
+      {groups.map((group) => (
+        <section key={group.id} className="mt-10">
+          <h2 className="text-xl font-bold">{group.title}</h2>
+          <ul className="mt-3 flex flex-col gap-4">
+            {group.items.map((item) => (
+              <li key={item.id} id={`item-${item.id}`} className="scroll-mt-4 rounded-2xl bg-white/60 p-4 ring-1 ring-black/10">
+                <h3 className="text-lg font-semibold leading-snug">{item.label}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{item.why}</p>
+                <div className="mt-3">
+                  <ItemAnswer
+                    item={item}
+                    choice={file.items[item.id]}
+                    proofs={proofs.filter((pr) => pr.itemId === item.id)}
+                    readiness={readiness}
+                    words={words}
+                    onChoose={(choice) => loan.setItem(item.id, choice)}
+                    onAddProof={(f) => loan.addProof(item.id, f)}
+                    onRemoveProof={loan.removeProof}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <section className="mt-10 rounded-2xl bg-white p-5">
+        <h2 className="text-xl font-bold">{howItWorks.title}</h2>
+        <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed">
+          {howItWorks.steps.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ol>
+        <p className="mt-3 leading-relaxed">{howItWorks.tip}</p>
+      </section>
+
+      <section className="mt-8 flex flex-col gap-4">
+        <Link href="/start" className="min-h-11 font-semibold text-brand underline underline-offset-4">
+          {words.edit_answers}
+        </Link>
+        <p className="text-sm leading-relaxed text-muted">{words.storage_note}</p>
+        <button
+          type="button"
+          onClick={() => void startOver()}
+          className="min-h-12 self-start rounded-xl border-2 border-red-700 px-5 font-semibold text-red-700"
+        >
+          {words.start_over}
+        </button>
+      </section>
+    </>
+  );
+}
