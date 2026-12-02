@@ -35,20 +35,23 @@ programmes:
       hurricane: [badly, some]
       sector: [agriculture, agro_processing, manufacturing, distribution, tourism]
     terms:
-      - "Loans between J$20 million and J$50 million (as reported)"
+      - "Up to J$50 million per business"
+      - "Concessional loans, grants, loan restructuring and collateral support"
       - "Credit collateral support of up to 80%, cash-secured, where buildings can no longer serve as collateral"
-      - "A grant programme for innovation and resilience"
-      - "Rates and terms: not stated in the source. Ask the lender."
-    through: "DBJ's approved financial institutions (AFIs) and microfinance institutions (MFIs)"
+      - "Rates: not stated in the sources. Ask the lender."
+    through: "DBJ's approved financial institutions (AFIs) and microfinance institutions (MFIs). More AFIs joined in June 2026, including Victoria Mutual and Barita."
     lenders: any
     ask_lender:
       - "Which window fits me: Refinance, Reboot or Rebuild?"
-      - "Is there a smaller amount for micro businesses?"
+      - "Is M5 still taking applications, and is there a smaller amount for micro businesses?"
       - "How do I apply for the grant part?"
-    source: "https://jis.gov.jm/dbj-launches-10-billion-business-recovery-programme/"
-    source_date: 2025-11-28
+    source: "https://jamaica-gleaner.com/article/news/20260210/growth-jobs-m5-business-recovery-programme-formalised"
+    sources_more:
+      - "https://jis.gov.jm/dbj-launches-10-billion-business-recovery-programme/"
+      - "https://jis.gov.jm/five-new-afis-join-dbjs-m5-recovery-programme/"
+    source_date: 2026-07-01
     last_checked: 2026-12-02
-    status: draft # a year old: confirm what's still open
+    status: draft # confirm it's still open
 
   - id: cef
     name: "Credit Enhancement Fund (loan guarantee)"
@@ -100,3 +103,34 @@ programmes:
     source: "https://jm.scotiabank.com/corporate-commercial/financing/development-bank-of-jamaica.html"
     last_checked: 2026-12-02
     status: draft
+
+grants:
+  - id: miic_fasst_biz
+    name: "FASST Biz Grant (MIIC, after Hurricane Melissa)"
+    for: "Micro and small businesses repairing hurricane-damaged premises or replacing productive assets."
+    fits:
+      hurricane: [badly, some]
+      revenue: [under_5m, "5m_50m", "50m_425m"] # source limit: sales up to J$75 million and up to 20 employees
+    terms:
+      - "Up to J$350,000"
+      - "Up to 20 employees and annual sales up to J$75 million"
+    open: false
+    closed_note: "Applications ran Oct 6 – Nov 16, 2026. Watch MIIC for another round."
+    source: "https://www.miic.gov.jm/miics-hurricane-melissa-recovery-how-to-access-msme-restoration-grants-jamaica-magazine-video/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: miic_tools_of_trade
+    name: "Tools of Trade Grant (MIIC, after Hurricane Melissa)"
+    for: "Self-employed tradespeople whose tools, equipment or stock were damaged or lost."
+    fits:
+      hurricane: [badly, some]
+      revenue: [under_5m]
+    terms:
+      - "Up to J$100,000"
+    open: false
+    closed_note: "Applications ran Oct 6 – Nov 16, 2026. Watch MIIC for another round."
+    source: "https://www.miic.gov.jm/miics-hurricane-melissa-recovery-how-to-access-msme-restoration-grants-jamaica-magazine-video/"
+    last_checked: 2026-12-02
+    status: draft
+

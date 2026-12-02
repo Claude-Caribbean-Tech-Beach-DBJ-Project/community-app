@@ -6,9 +6,10 @@ Everything people read, and every fact the app shows, lives here. Edit these fil
 |---|---|
 | `site.yaml` | App name, home page, the community-project note, privacy notice, DBJ contact |
 | `questions.yaml` | The loan matcher's questions and answer choices |
-| `programmes.yaml` | Financing programmes, who they fit, key terms, sources |
+| `programmes.yaml` | Loan programmes and grants, who they fit, key terms, sources |
 | `lenders.yaml` | Partner lenders by parish, with sources |
-| `readiness.yaml` | The readiness checklist and next steps |
+| `readiness.yaml` | The loan-ready checklist (Documented / Self-reported / Not yet) and next steps |
+| `collateral.yaml` | Collateral help: DBJ's guarantee and things owners could offer |
 | `guide-rules.md` | How the AI guide behaves, in plain English |
 
 ## Rules for facts
