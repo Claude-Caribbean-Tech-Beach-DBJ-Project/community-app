@@ -11,13 +11,14 @@ Name, TRN, phone, email, home address, bank account numbers, ID numbers. The che
 - Answers, checklist status, photos added as proof, and the lender summary are stored **in the browser on the phone** (IndexedDB). Nothing goes to our server.
 - "Start over" deletes everything. The app says plainly that clearing the browser or changing phones loses the file, and suggests saving the summary as a PDF.
 - Photos never leave the phone unless the person shares the summary themselves, or taps "Read this for me" (below).
+- No photos at all for ID, TRN or tax letters (`photo_proof: false` in `readiness.yaml`). Those items can only be ticked "Have it" (Self-reported), with a note to bring the original to the lender. So the phone never holds pictures of ID cards or TRN documents because of this app.
 
 ## The AI helper (Milestone 4)
 
-- Only on a tap. The server sends Claude: the checked content, their answers, and the one photo or voice note they chose. Nothing is saved on the server afterwards (no chat log, no photo).
-- Allowed photos: receipts, sales or expense notebooks, invoices, quotes, bank statement pages. The app asks them not to send ID cards, TRN letters or anything with a full account number, and the AI ignores such details if it sees them.
+- Only on a tap. The server sends Claude: the checked content, their answers, and the one photo or typed text they chose. Nothing is saved on the server afterwards (no chat log, no photo).
+- Allowed photos: receipts, sales or expense notebooks, invoices, quotes, bank statement pages. **Before a bank statement photo, the app asks them to cover the account number** (a finger or a slip of paper is fine). The app asks them not to send ID cards or TRN letters, and the AI ignores account, ID and TRN numbers if it sees them.
 - Before sending, the server strips obvious personal details from typed text (phone numbers, emails, TRN-like numbers).
-- Voice notes are turned into text for the AI and not kept.
+- **No audio is sent anywhere.** People who'd rather talk use the microphone on their phone's keyboard, which turns speech into text on the phone. The app only ever receives text.
 
 ## Milestone 5: anonymous shared answers
 

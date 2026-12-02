@@ -1,11 +1,15 @@
 # DRAFT. Ryan and DBJ to review. Lenders' requirements vary; this is a general list.
 # Each item: Have proof (photo or file → Documented), Have it, no proof yet (→ Self-reported), Not yet.
-# ai_readable: false = never offer "Read this for me" on this item's photos (ID, TRN, tax letters).
+# ai_readable: false = never offer "Read this for me" on this item's photos.
+# photo_proof: false = never offer a photo for this item (ID, TRN, tax letters hold personal numbers).
+#   Those items only offer "Have it" (stays Self-reported) or "Not yet", and show no_photo_note.
 intro: "Lenders ask for the same few things. Mark what you have, and add a photo as proof where you can. Your file stays on this phone."
 answers:
   have_proof: "Have it, with proof"
   have_no_proof: "Have it, no proof yet"
   not_yet: "Not yet"
+  have_no_photo: "Have it"
+no_photo_note: "No photo needed. Keep this private: bring the original when you visit the lender."
 labels:
   documented: "Documented"
   self_reported: "Self-reported"
@@ -25,11 +29,13 @@ groups:
         why: "Lenders need it to identify you and check your credit."
         next: "Get one from Tax Administration Jamaica (TAJ)."
         ai_readable: false
+        photo_proof: false
       - id: tax_compliance
         label: "Tax compliance letter (TCC) or up-to-date taxes"
         why: "Many DBJ-funded loans ask for it."
         next: "Ask TAJ what's outstanding and how to get compliant."
         ai_readable: false
+        photo_proof: false
 
   - id: money
     title: "Your money records"
@@ -77,6 +83,7 @@ groups:
         why: "Every lender needs these."
         next: "Driver's licence, passport or voter ID, and a recent bill."
         ai_readable: false
+        photo_proof: false
       - id: credit
         label: "You know what's on your credit report"
         why: "Surprises here slow things down."

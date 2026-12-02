@@ -1,6 +1,7 @@
 # DRAFT, gathered Dec 2, 2026 from public news and government pages. Confirm every item with DBJ.
 # Terms are copied as the source states them. Missing = the source didn't say; don't fill in.
 # fits: the matcher's rules. Any list = "one of these". Leave a field out = no limit.
+# check (optional): a limit our answer bands can't capture; always shown next to the match.
 
 programmes:
   - id: orbit
@@ -35,21 +36,24 @@ programmes:
       hurricane: [badly, some]
       sector: [agriculture, agro_processing, manufacturing, distribution, tourism]
     terms:
-      - "Up to J$50 million per business"
+      - "Up to J$50 million in financing"
+      - "8% interest"
+      - "Up to 10 years to repay"
       - "Concessional loans, grants, loan restructuring and collateral support"
       - "Credit collateral support of up to 80%, cash-secured, where buildings can no longer serve as collateral"
-      - "Rates: not stated in the sources. Ask the lender."
     through: "DBJ's approved financial institutions (AFIs) and microfinance institutions (MFIs). More AFIs joined in June 2026, including Victoria Mutual and Barita."
     lenders: any
     ask_lender:
       - "Which window fits me: Refinance, Reboot or Rebuild?"
       - "Is M5 still taking applications, and is there a smaller amount for micro businesses?"
       - "How do I apply for the grant part?"
-    source: "https://jamaica-gleaner.com/article/news/20260210/growth-jobs-m5-business-recovery-programme-formalised"
+    # Checked Dec 2: JIS (Jun 2026) and Gleaner (Feb 2026) both give up to J$50M, 8%, up to 10 years.
+    # The Nov 2025 JIS launch article said "between $20 million and $50 million".
+    source: "https://jis.gov.jm/five-new-afis-join-dbjs-m5-recovery-programme/"
     sources_more:
+      - "https://jamaica-gleaner.com/article/news/20260210/growth-jobs-m5-business-recovery-programme-formalised"
       - "https://jis.gov.jm/dbj-launches-10-billion-business-recovery-programme/"
-      - "https://jis.gov.jm/five-new-afis-join-dbjs-m5-recovery-programme/"
-    source_date: 2026-07-01
+    source_date: 2026-06-25
     last_checked: 2026-12-02
     status: draft # confirm it's still open
 
@@ -111,6 +115,9 @@ grants:
     fits:
       hurricane: [badly, some]
       revenue: [under_5m, "5m_50m", "50m_425m"] # source limit: sales up to J$75 million and up to 20 employees
+    # check: shown with the match whenever it's set. Needed here because the J$50–425M band
+    # also covers businesses above the J$75M limit.
+    check: "Only if your annual sales are J$75 million or less and you have 20 employees or fewer."
     terms:
       - "Up to J$350,000"
       - "Up to 20 employees and annual sales up to J$75 million"

@@ -17,7 +17,7 @@ Each milestone ends with something Ryan can open on his phone. Commit and deploy
 ## Milestone 1: My loan-ready file
 
 - A few questions first (`content/questions.yaml`: parish, kind of business, how long trading, rough sales, what the money is for, hurricane impact, amount, collateral), one per screen, big tap targets, Back.
-- Then the checklist from `content/readiness.yaml`, grouped (the business, money records, the plan, you). For each item: **Have proof** (add a photo or file), **Have it, no proof yet**, or **Not yet**.
+- Then the checklist from `content/readiness.yaml`, grouped (the business, money records, the plan, you). For each item: **Have proof** (add a photo or file), **Have it, no proof yet**, or **Not yet**. ID, TRN and tax letters offer no photo at all (`photo_proof: false`): just **Have it** or **Not yet**, with a note to bring the original to the lender.
   - Have proof → **Documented**. Anything else they have → **Self-reported**. Only they can add proof (rule 3 in CLAUDE.md).
 - A simple progress picture ("7 of 12 ready, 4 documented") and the **next 3 steps**, each with where to get help (from `readiness.yaml`).
 - Everything saved on the phone (browser storage: IndexedDB for photos). "Start over" clears it all. Nothing goes to a server.
@@ -29,7 +29,7 @@ Each milestone ends with something Ryan can open on his phone. Commit and deploy
 
 - Rules in code (`lib/options.ts`), driven by `content/programmes.yaml` → `fits` and the answers from Milestone 1:
   - **Get formal first** when they aren't registered or have no business bank account (most lenders need these).
-  - **Grants** (`grants` in programmes.yaml) when one is open and fits; closed ones show "closed, watch for the next round".
+  - **Grants** (`grants` in programmes.yaml) when one is open and fits; closed ones show "closed, watch for the next round". Show any `check` line with the match.
   - **Microfinance** for smaller amounts.
   - **DBJ-funded loans** (ORBIT, M5, general) when they fit.
 - **Collateral help** (`content/collateral.yaml`): if they said no or some collateral, explain DBJ's Credit Enhancement Fund guarantee, and help them list things they own that a lender might accept (equipment, vehicles, stock, money owed to them).
@@ -50,8 +50,8 @@ Each milestone ends with something Ryan can open on his phone. Commit and deploy
 
 See `docs/ai-guide.md` and `content/guide-rules.md`. Needs the Anthropic API key (Ryan adds it to `.env.local` and Vercel).
 
-- **Read this for me:** a photo of a receipt book, sales notebook or bank statement page → a draft sales and expense table they check and correct. Only numbers visible in the photo; unclear ones left blank for them. Never ID documents.
-- **Talk it through:** a voice note or typed answer → a one-page "plan for the money" (what it buys, the cost, how sales cover repayments) in their words, which they edit and approve.
+- **Read this for me:** a photo of a receipt book, sales notebook or bank statement page (with a reminder to cover the account number first) → a draft sales and expense table they check and correct. Only numbers visible in the photo; unclear ones left blank for them. Never ID documents.
+- **Talk it through:** a typed answer, or spoken through the phone keyboard's microphone (no audio is sent) → a one-page "plan for the money" (what it buys, the cost, how sales cover repayments) in their words, which they edit and approve.
 - **Ask a question:** plain-language answers about terms, options and next steps, from content only.
 - Limits: 20 AI actions a session, a daily app-wide cap (`AI_DAILY_LIMIT`), a friendly message when reached. Label everywhere: "AI helper. It can make mistakes. Check before you use it."
 

@@ -2,11 +2,12 @@
 name: "Business Money Finder" # working name, change freely
 
 home:
-  headline: "Find business financing that fits you"
-  intro: "Answer a few quick questions. See which loan programmes could fit your business, what lenders will ask for, and where to go in your parish."
-  start_button: "Find my options"
-  time: "About 3 minutes. No sign-up."
-  coming_soon: "Coming soon. We're building this now." # shown until the matcher is live
+  # DRAFT wording for the loan-ready direction (Dec 2). Ryan to edit.
+  headline: "Walk into the lender ready"
+  intro: "Check what lenders ask for, gather it step by step, and see your honest options for a loan or grant. Leave with a one-page summary to take to any DBJ partner lender."
+  start_button: "Start my loan-ready file"
+  time: "About 5 minutes to start. No sign-up. Your file stays on this phone."
+  coming_soon: "Coming soon. We're building this now." # shown until Milestone 1 is live
 
 disclaimer: >-
   A community project built at the Claude Community workshop at TechBeach.
@@ -17,7 +18,7 @@ results:
   possible_fit: "Possible fit"
   not_a_decision: "This is a starting point, not an approval. The lender decides."
   check_with_dbj: "Check with DBJ"
-  nothing_fits: "Nothing matched exactly. That's common. Start with the readiness check, then talk to a lender or DBJ about your options."
+  nothing_fits: "Nothing matched exactly. That's common. Keep building your loan-ready file, then talk to a lender or DBJ about your options."
 
 privacy: >-
   We don't ask for your name or contact details. Your answers stay on this
