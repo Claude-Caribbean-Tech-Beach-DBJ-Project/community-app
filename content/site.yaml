@@ -14,6 +14,41 @@ disclaimer: >-
   Not an official Development Bank of Jamaica (DBJ) service. Lenders make
   all loan decisions. Check details with the lender or DBJ before you apply.
 
+# Buttons and screen wording for the questions, walk-through and My file. {words} in braces are filled in by the app.
+ui:
+  back: "Back"
+  next: "Next"
+  skip: "Skip for now"
+  begin: "Let's start"
+  question_count: "Question {n} of {total}"
+  item_count: "{n} of {total}"
+  loading: "Opening your file…"
+  storage_unavailable: "This browser can't save your file (private browsing can block it). You can still go through it, but it won't be kept."
+
+file:
+  title: "My loan-ready file"
+  empty: "You haven't started a file yet."
+  start: "Start my file"
+  progress: "{ready} of {total} ready · {documented} documented"
+  progress_help: "Documented means you've added proof. Self-reported means you have it but haven't added proof yet."
+  next_steps_title: "Your next steps"
+  all_done: "Everything is ready. Well done. Keep your records up to date."
+  add_proof_step: "Add a photo or file as proof:"
+  continue_walkthrough: "Continue step by step"
+  redo_walkthrough: "Go through it step by step"
+  see_file: "See my file"
+  edit_answers: "Change my answers about the business"
+  group_progress: "{ready} of {total} ready in this section"
+  proof_add: "Add photo or file"
+  proof_add_more: "Add another"
+  proof_remove: "Remove"
+  proof_saving: "Saving…"
+  proof_too_big: "That file is too big (over 10 MB). Try a photo instead."
+  proof_failed: "Couldn't save that file. Try again, or try a photo."
+  storage_note: "Your file is saved only in this browser on this phone. Clearing the browser or changing phones loses it."
+  start_over: "Start over"
+  start_over_confirm: "Delete everything in your file, including photos? This can't be undone."
+
 results:
   possible_fit: "Possible fit"
   not_a_decision: "This is a starting point, not an approval. The lender decides."

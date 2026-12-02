@@ -22,6 +22,44 @@ export type SiteContent = {
   disclaimer: string;
   privacy: string;
   how_it_works: { title: string; steps: string[]; tip: string; source: string };
+  ui: UiWords;
+  file: FileWords;
+};
+
+export type UiWords = {
+  back: string;
+  next: string;
+  skip: string;
+  begin: string;
+  question_count: string;
+  item_count: string;
+  loading: string;
+  storage_unavailable: string;
+};
+
+export type FileWords = {
+  title: string;
+  empty: string;
+  start: string;
+  progress: string;
+  progress_help: string;
+  next_steps_title: string;
+  all_done: string;
+  add_proof_step: string;
+  continue_walkthrough: string;
+  redo_walkthrough: string;
+  see_file: string;
+  edit_answers: string;
+  group_progress: string;
+  proof_add: string;
+  proof_add_more: string;
+  proof_remove: string;
+  proof_saving: string;
+  proof_too_big: string;
+  proof_failed: string;
+  storage_note: string;
+  start_over: string;
+  start_over_confirm: string;
 };
 
 export const site = loadYaml<SiteContent>("site.yaml");
