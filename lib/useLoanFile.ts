@@ -68,6 +68,10 @@ const actions = {
   updateFinancials(change: (f: Financials) => Financials) {
     updateFile((f) => ({ ...f, financials: change(f.financials ?? emptyFinancials()) }));
   },
+  /** "This is the one I'll ask about" (undefined clears it). */
+  chooseOption(id: string | undefined) {
+    updateFile((f) => ({ ...f, option: id }));
+  },
   markLessonDone(lessonId: string) {
     updateFile((f) => ({ ...f, lessons: [...new Set([...(f.lessons ?? []), lessonId])] }));
   },
@@ -98,6 +102,17 @@ export function takeCoachDraft(): string {
   const text = coachDraft;
   coachDraft = "";
   return text;
+}
+
+/** An example rate and term for My money's payment check (from "Try this payment"). Memory only. */
+let paymentExample: { rate: number; years: number } | null = null;
+export function setPaymentExample(example: { rate: number; years: number }) {
+  paymentExample = example;
+}
+export function takePaymentExample() {
+  const e = paymentExample;
+  paymentExample = null;
+  return e;
 }
 
 export type LoanFileState = Snapshot & typeof actions;

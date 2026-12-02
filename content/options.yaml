@@ -19,16 +19,17 @@ source: "Source"
 last_checked: "Last checked {date}"
 check_with_dbj: "Draft: check with DBJ"
 
-# One line per matching rule. {allowed} = who the programme is for, {answer} = the owner's own answer.
+# One line per matching rule, built around the owner's own answer ({answer}).
+# {allowed} (who the programme is for) is also available if you want to show the full list.
 reasons:
-  sector: "It's for: {allowed}. Your business: {answer}."
-  revenue: "It's for yearly sales of {allowed}. Yours: {answer}."
-  purpose: "It's for money for {allowed}. You need it for: {answer}."
-  amount: "It covers amounts like {allowed}. You need: {answer}."
-  hurricane: "It's for businesses hit by Hurricane Melissa. You said: {answer}."
-  collateral: "It helps when collateral is short. You said: {answer}."
-  stage: "It's for businesses trading {allowed}. Yours: {answer}."
-  parish: "It's for {allowed}. You're in: {answer}."
+  sector: "It's open to your kind of business ({answer})."
+  revenue: "Your yearly sales ({answer}) are in its range."
+  purpose: "It can be used for what you need ({answer})."
+  amount: "The amount you need ({answer}) is in the range it covers."
+  hurricane: "It's for businesses hit by Hurricane Melissa, and you said: {answer}."
+  collateral: "It helps when collateral is short, and you said: {answer}."
+  stage: "It's for businesses at your stage ({answer})."
+  parish: "It covers your parish ({answer})."
 unanswered: "You haven't answered \"{question}\" yet."
 or: "or"
 

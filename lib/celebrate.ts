@@ -2,7 +2,7 @@
 // Small celebrations ("Proof added!"). Any screen calls celebrate(); <CelebrateHost> in the layout shows it.
 import { useSyncExternalStore } from "react";
 
-export type CelebrationKind = "proof" | "lesson" | "money" | "summary" | "section";
+export type CelebrationKind = "proof" | "lesson" | "money" | "summary" | "section" | "option";
 export type Celebration = { id: number; kind: CelebrationKind; detail?: string } | null;
 
 let current: Celebration = null;

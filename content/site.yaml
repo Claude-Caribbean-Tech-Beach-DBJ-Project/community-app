@@ -12,6 +12,7 @@ home:
   features_title: "What you can do here"
   features: # icon: file, money, learn, coach
     - { href: "/file", icon: file, title: "My loan-ready file", text: "See what lenders ask for and what you have." }
+    - { href: "/options", icon: options, title: "My options", text: "Loans, grants and help that could fit, and where to go." }
     - { href: "/file/money", icon: money, title: "My money", text: "Make a simple draft of your financials." }
     - { href: "/learn", icon: learn, title: "Learn the basics", text: "2-minute lessons and local help." }
     - { href: "/coach", icon: coach, title: "Ask the coach", text: "Plain answers about your next step." }
@@ -167,6 +168,7 @@ celebrate:
   money: "Your draft financials are ready. That's a big step."
   summary: "Your lender summary is ready to save or share."
   section: "Section done. Keep going, you're doing well."
+  option: "Saved. This is the option on your lender summary."
 
 # The tab bar at the bottom of every page.
 nav:

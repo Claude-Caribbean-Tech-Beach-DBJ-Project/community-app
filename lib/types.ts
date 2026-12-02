@@ -66,6 +66,8 @@ export type LoanReadyFile = {
   items: Record<string, ItemChoice>;
   /** Ids of short lessons they've marked done. */
   lessons?: string[];
+  /** The programme id they picked as "the one I'll ask about" (My options). */
+  option?: string;
   /** "My money": the owner's draft financials (see lib/financials.ts). */
   financials?: import("./financials").Financials;
 };

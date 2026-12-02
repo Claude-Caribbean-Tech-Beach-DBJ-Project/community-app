@@ -1,13 +1,14 @@
 import Link from "next/link";
 import HeroArt from "@/components/HeroArt";
 import HomeStart from "@/components/HomeStart";
-import { BookIcon, ChartIcon, ChatIcon, FolderIcon } from "@/components/icons";
+import { BookIcon, ChartIcon, ChatIcon, FolderIcon, TargetIcon } from "@/components/icons";
 import { Disclaimer, ScreenShell } from "@/components/ui";
 import { site } from "@/lib/content";
 
-const featureIcons = { file: FolderIcon, money: ChartIcon, learn: BookIcon, coach: ChatIcon };
+const featureIcons = { file: FolderIcon, options: TargetIcon, money: ChartIcon, learn: BookIcon, coach: ChatIcon };
 const featureColours = {
   file: "bg-brand text-white",
+  options: "bg-coral-dark text-white",
   money: "bg-gold text-white",
   learn: "bg-coral text-white",
   coach: "bg-brand-light text-white",
@@ -37,7 +38,11 @@ export default function Home() {
         {home.features.map((f, i) => {
           const Icon = featureIcons[f.icon];
           return (
-            <li key={f.href} className="rise-in" style={{ animationDelay: `${80 + i * 60}ms` }}>
+            <li
+              key={f.href}
+              className={`rise-in ${i === home.features.length - 1 && home.features.length % 2 === 1 ? "col-span-2" : ""}`}
+              style={{ animationDelay: `${80 + i * 60}ms` }}
+            >
               <Link href={f.href} className="card flex h-full flex-col gap-2 p-4 active:scale-[0.98]">
                 <span className={`flex h-10 w-10 items-center justify-center rounded-full ${featureColours[f.icon]}`}>
                   <Icon size={22} />

@@ -16,7 +16,7 @@ import {
 } from "@/lib/financials";
 import { fill } from "@/lib/readiness";
 import type { FinancialsContent } from "@/lib/types";
-import { useLoanFile } from "@/lib/useLoanFile";
+import { takePaymentExample, useLoanFile } from "@/lib/useLoanFile";
 import AmountInput from "./AmountInput";
 import AskCoach from "./AskCoach";
 
@@ -208,7 +208,12 @@ function PaymentCheck({
 }) {
   const r = content.results;
   const c = content.currency;
-  const [calc, setCalc] = useState<{ amount?: number; rate?: number; years?: number }>({});
+  // From "Try this payment" on My options, if any: the programme's stated rate and term (read once).
+  const [fromOption] = useState(() => (typeof window === "undefined" ? null : takePaymentExample()));
+  const [calc, setCalc] = useState<{ amount?: number; rate?: number; years?: number }>(() => ({
+    rate: fromOption?.rate,
+    years: fromOption?.years,
+  }));
   const example = examplePayment(calc.amount ?? 0, calc.rate ?? 0, calc.years ?? 0);
   const check = f.payment !== undefined ? paymentCheck(f, f.payment, startMonth) : null;
 
@@ -239,7 +244,7 @@ function PaymentCheck({
         </ul>
       )}
 
-      <details className="mt-4 rounded-xl bg-background p-4">
+      <details id="payment-example" open={!!fromOption} className="mt-4 rounded-xl bg-background p-4">
         <summary className="min-h-8 cursor-pointer font-semibold">{r.calc_title}</summary>
         <p className="mt-2 text-sm text-muted">{r.calc_note}</p>
         <div className="mt-3 flex flex-col gap-3">

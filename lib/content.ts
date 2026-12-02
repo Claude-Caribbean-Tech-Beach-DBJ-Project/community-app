@@ -19,7 +19,7 @@ export type SiteContent = {
     continue_button: string;
     badge: string;
     features_title: string;
-    features: { href: string; icon: "file" | "money" | "learn" | "coach"; title: string; text: string }[];
+    features: { href: string; icon: "file" | "options" | "money" | "learn" | "coach"; title: string; text: string }[];
     time: string;
     coming_soon: string;
   };
@@ -33,7 +33,7 @@ export type SiteContent = {
   help: HelpWords;
   coach: CoachWords;
   nav: { home: string; file: string; learn: string; coach: string };
-  celebrate: Record<"proof" | "lesson" | "money" | "summary" | "section", string>;
+  celebrate: Record<"proof" | "lesson" | "money" | "summary" | "section" | "option", string>;
   dbj_contact: { name: string; phone: string; email: string; website: string };
 };
 
@@ -174,6 +174,14 @@ export const financialsContent = loadYaml<FinancialsContent>("financials.yaml");
 export const programmes = loadYaml<ProgrammesContent>("programmes.yaml");
 export const lenders = loadYaml<LendersContent>("lenders.yaml");
 export const optionsWords = loadYaml<OptionsWords>("options.yaml");
+export const collateral = loadYaml<CollateralContent>("collateral.yaml");
+
+export type CollateralContent = {
+  title: string;
+  intro: string;
+  guarantee: { name: string; what: string; how: string; source: string };
+  movable: { what: string; examples: { id: string; label: string }[]; note: string; source: string };
+};
 
 /** Wording for "My options" (content/options.yaml). */
 export type OptionsWords = {

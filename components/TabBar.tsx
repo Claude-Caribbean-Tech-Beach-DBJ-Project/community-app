@@ -15,7 +15,7 @@ export default function TabBar({ labels }: Props) {
 export function TabBarView({ labels, path = "" }: Props & { path?: string }) {
   const tabs = [
     { href: "/", label: labels.home, Icon: HomeIcon, active: path === "/" },
-    { href: "/file", label: labels.file, Icon: FolderIcon, active: path.startsWith("/file") || path === "/start" },
+    { href: "/file", label: labels.file, Icon: FolderIcon, active: path.startsWith("/file") || path === "/start" || path === "/options" || path === "/lenders" },
     { href: "/learn", label: labels.learn, Icon: BookIcon, active: path.startsWith("/learn") || path === "/help" },
     { href: "/coach", label: labels.coach, Icon: ChatIcon, active: path === "/coach" },
   ];
