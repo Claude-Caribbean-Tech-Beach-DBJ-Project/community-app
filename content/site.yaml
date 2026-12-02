@@ -6,6 +6,7 @@ home:
   intro: "Answer a few quick questions. See which loan programmes could fit your business, what lenders will ask for, and where to go in your parish."
   start_button: "Find my options"
   time: "About 3 minutes. No sign-up."
+  coming_soon: "Coming soon. We're building this now." # shown until the matcher is live
 
 disclaimer: >-
   A community project built at the Claude Community workshop at TechBeach.
