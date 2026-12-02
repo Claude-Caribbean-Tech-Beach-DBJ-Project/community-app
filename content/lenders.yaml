@@ -1,0 +1,94 @@
+# DRAFT. A starter list only, from public news. The full, current list of DBJ partner
+# lenders must come from DBJ (https://www.dbankjm.com). Confirm each one before real users.
+# parishes: "all" = branches islandwide (check the lender's branch finder).
+
+parishes:
+  - Kingston
+  - St. Andrew
+  - St. Thomas
+  - Portland
+  - St. Mary
+  - St. Ann
+  - Trelawny
+  - St. James
+  - Hanover
+  - Westmoreland
+  - St. Elizabeth
+  - Manchester
+  - Clarendon
+  - St. Catherine
+
+types:
+  afi: "Bank or approved financial institution"
+  mfi: "Microfinance lender"
+  credit_union: "Credit union"
+
+lenders:
+  - id: jn_bank
+    name: "JN Bank"
+    type: afi
+    parishes: all
+    programmes: [orbit]
+    source: "https://jis.gov.jm/dbj-unveils-2b-orbit-loan-facility-to-boost-msmes-in-key-growth-sectors/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: jmmb
+    name: "JMMB"
+    type: afi
+    parishes: all
+    programmes: [orbit]
+    source: "https://jis.gov.jm/dbj-unveils-2b-orbit-loan-facility-to-boost-msmes-in-key-growth-sectors/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: ncb
+    name: "National Commercial Bank (NCB)"
+    type: afi
+    parishes: all
+    programmes: [orbit]
+    source: "https://jis.gov.jm/dbj-unveils-2b-orbit-loan-facility-to-boost-msmes-in-key-growth-sectors/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: first_global
+    name: "First Global Bank"
+    type: afi
+    parishes: all
+    programmes: [orbit]
+    source: "https://jis.gov.jm/dbj-unveils-2b-orbit-loan-facility-to-boost-msmes-in-key-growth-sectors/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: scotiabank
+    name: "Scotiabank Jamaica"
+    type: afi
+    parishes: all
+    website: "https://jm.scotiabank.com/corporate-commercial/financing/development-bank-of-jamaica.html"
+    source: "https://jm.scotiabank.com/corporate-commercial/financing/development-bank-of-jamaica.html"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: access_financial
+    name: "Access Financial Services"
+    type: mfi
+    parishes: all
+    website: "https://www.accessfinanceonline.com"
+    source: "https://www.jamaicaobserver.com/business/ready-to-roll-mfis-dbj-now-offering-entertainment-loans-with-refreshed-terms/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: dolla
+    name: "Dolla Financial Services"
+    type: mfi
+    parishes: all
+    website: "https://dollafinancial.com"
+    source: "https://our.today/dolla-gets-dbjs-micro-finance-accreditation"
+    last_checked: 2026-12-02
+    status: draft
+
+  # Also named in news as DBJ-accredited microfinance lenders (add details once confirmed):
+  # C&WJ Co-operative Credit Union, EduCom Co-operative Credit Union, McKayla Financial Services,
+  # COK Sodality Co-operative Credit Union, BULL Investments, First Heritage Co-operative Credit Union,
+  # JN Bank Small Business Loans, Wilco Finance, LASCO Microfinance.
+  # Source: https://www.jamaicaobserver.com/business/ready-to-roll-mfis-dbj-now-offering-entertainment-loans-with-refreshed-terms/

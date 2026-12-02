@@ -1,0 +1,34 @@
+# DRAFT. Ryan to review.
+name: "Business Money Finder" # working name, change freely
+
+home:
+  headline: "Find business financing that fits you"
+  intro: "Answer a few quick questions. See which loan programmes could fit your business, what lenders will ask for, and where to go in your parish."
+  start_button: "Find my options"
+  time: "About 3 minutes. No sign-up."
+
+disclaimer: >-
+  A community project built at the Claude Community workshop at TechBeach.
+  Not an official Development Bank of Jamaica (DBJ) service. Lenders make
+  all loan decisions. Check details with the lender or DBJ before you apply.
+
+results:
+  possible_fit: "Possible fit"
+  not_a_decision: "This is a starting point, not an approval. The lender decides."
+  check_with_dbj: "Check with DBJ"
+  nothing_fits: "Nothing matched exactly. That's common. Start with the readiness check, then talk to a lender or DBJ about your options."
+
+privacy: >-
+  We don't ask for your name or contact details. Your answers stay on this
+  phone unless you choose to share them anonymously. (Full notice to come
+  before real users.)
+
+dbj_contact:
+  name: "Development Bank of Jamaica"
+  address: "11A–15 Oxford Road, Kingston 5"
+  phone: "(876) 929-4000 / (876) 619-4000"
+  email: "mail@dbankjm.com"
+  website: "https://www.dbankjm.com"
+  source: "https://www.my-island-jamaica.com/development_bank_of_jamaica.html"
+  last_checked: 2026-12-02
+  status: draft # confirm with DBJ

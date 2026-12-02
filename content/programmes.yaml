@@ -1,0 +1,102 @@
+# DRAFT, gathered Dec 2, 2026 from public news and government pages. Confirm every item with DBJ.
+# Terms are copied as the source states them. Missing = the source didn't say; don't fill in.
+# fits: the matcher's rules. Any list = "one of these". Leave a field out = no limit.
+
+programmes:
+  - id: orbit
+    name: "ORBIT Loan Programme"
+    for: "Growing businesses in priority sectors buying equipment or machinery and expanding into new markets."
+    fits:
+      sector: [manufacturing, agro_processing, health, creative]
+      revenue: [under_5m, "5m_50m", "50m_425m"]
+      purpose: [equipment, expand]
+      amount: [under_1m, "1m_5m", "5m_30m"]
+    terms:
+      - "Up to J$30 million per business"
+      - "8% interest"
+      - "10-year repayment"
+      - "Described as collateral-free; DBJ's Credit Enhancement Fund can secure up to 90% of the loan"
+      - "At least 60% must go to equipment or machinery"
+      - "Annual revenue below J$425 million; potential to expand into new markets"
+    through: "DBJ-approved financial institutions: JN, JMMB, NCB and First Global Bank"
+    lenders: [jn_bank, jmmb, ncb, first_global]
+    ask_lender:
+      - "Is ORBIT still open, and is there funding left?"
+      - "What do you need from me to show potential for new markets?"
+    source: "https://jis.gov.jm/dbj-unveils-2b-orbit-loan-facility-to-boost-msmes-in-key-growth-sectors/"
+    source_date: 2025-09-11
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: m5_recovery
+    name: "M5 Business Recovery Programme (after Hurricane Melissa)"
+    for: "Businesses disrupted by Hurricane Melissa, with three windows: Refinance (easier terms on existing loans), Reboot (short-term needs like stock or minor repairs) and Rebuild (businesses that were badly disrupted)."
+    fits:
+      hurricane: [badly, some]
+      sector: [agriculture, agro_processing, manufacturing, distribution, tourism]
+    terms:
+      - "Loans between J$20 million and J$50 million (as reported)"
+      - "Credit collateral support of up to 80%, cash-secured, where buildings can no longer serve as collateral"
+      - "A grant programme for innovation and resilience"
+      - "Rates and terms: not stated in the source. Ask the lender."
+    through: "DBJ's approved financial institutions (AFIs) and microfinance institutions (MFIs)"
+    lenders: any
+    ask_lender:
+      - "Which window fits me: Refinance, Reboot or Rebuild?"
+      - "Is there a smaller amount for micro businesses?"
+      - "How do I apply for the grant part?"
+    source: "https://jis.gov.jm/dbj-launches-10-billion-business-recovery-programme/"
+    source_date: 2025-11-28
+    last_checked: 2026-12-02
+    status: draft # a year old: confirm what's still open
+
+  - id: cef
+    name: "Credit Enhancement Fund (loan guarantee)"
+    for: "Businesses with a good plan but not enough collateral. DBJ guarantees part of the loan so the lender takes less risk."
+    fits:
+      collateral: ["no", some, unsure]
+    terms:
+      - "A partial guarantee to the lender, not money paid to you"
+      - "Coverage percentage and limits vary; ask the lender for the current terms"
+    through: "DBJ's approved financial institutions"
+    lenders: any
+    ask_lender:
+      - "Can my loan be backed by DBJ's Credit Enhancement Fund?"
+      - "What's the fee for the guarantee?"
+    source: "https://www.miic.gov.jm/node/1575"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: microfinance_window
+    name: "DBJ microfinance lending"
+    for: "Micro and small businesses needing smaller loans, often with simpler requirements than a bank."
+    fits:
+      revenue: [under_5m, "5m_50m"]
+      amount: [under_1m, "1m_5m"]
+    terms:
+      - "Loans through DBJ-accredited microfinance institutions"
+      - "Amounts, rates and terms set by each lender; compare before you choose"
+    through: "DBJ-accredited microfinance institutions (MFIs)"
+    lenders: { type: mfi }
+    ask_lender:
+      - "Is this loan funded through DBJ?"
+      - "What's the total cost per month, including all fees?"
+    source: "https://www.miic.gov.jm/node/1566"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: general_afi
+    name: "DBJ-funded loans through your bank or credit union"
+    for: "The general route: DBJ lends to banks and credit unions, which lend to businesses, often at lower rates."
+    fits: {} # always shown last when there are fewer than 3 matches
+    terms:
+      - "Each lender sets its own requirements"
+      - "Ask specifically for a DBJ-funded loan"
+    through: "DBJ's approved financial institutions"
+    lenders: any
+    ask_lender:
+      - "Do you offer DBJ-funded business loans?"
+      - "Which DBJ programmes are open right now?"
+    source: "https://jm.scotiabank.com/corporate-commercial/financing/development-bank-of-jamaica.html"
+    last_checked: 2026-12-02
+    status: draft

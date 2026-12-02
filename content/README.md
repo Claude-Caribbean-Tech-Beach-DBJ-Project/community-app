@@ -1,0 +1,21 @@
+# Content
+
+Everything people read, and every fact the app shows, lives here. Edit these files to change wording or facts; no code needed.
+
+| File | What it holds |
+|---|---|
+| `site.yaml` | App name, home page, the community-project note, privacy notice, DBJ contact |
+| `questions.yaml` | The loan matcher's questions and answer choices |
+| `programmes.yaml` | Financing programmes, who they fit, key terms, sources |
+| `lenders.yaml` | Partner lenders by parish, with sources |
+| `readiness.yaml` | The readiness checklist and next steps |
+| `guide-rules.md` | How the AI guide behaves, in plain English |
+
+## Rules for facts
+
+- Every programme and lender has `source` (a link) and `last_checked` (a date).
+- Copy terms exactly as the source states them. If a source doesn't state something (a rate, a term), leave it out; don't guess.
+- Mark anything not yet confirmed with DBJ as `status: draft`. The app shows draft items with "Check with DBJ".
+- Amounts are Jamaican dollars (J$) unless marked otherwise.
+
+Everything here is **DRAFT** (Dec 2, 2026), gathered from public news and government pages. Check it with DBJ before real users.
