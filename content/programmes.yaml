@@ -2,6 +2,7 @@
 # Terms are copied as the source states them. Missing = the source didn't say; don't fill in.
 # fits: the matcher's rules. Any list = "one of these". Leave a field out = no limit.
 # check (optional): a limit our answer bands can't capture; always shown next to the match.
+# example (optional): rate and years for the "Try this payment" example, only when the source states both.
 
 programmes:
   - id: orbit
@@ -20,6 +21,7 @@ programmes:
       - "At least 60% must go to equipment or machinery"
       - "Annual revenue below J$425 million; potential to expand into new markets"
     through: "DBJ-approved financial institutions: JN, JMMB, NCB and First Global Bank"
+    example: { rate: 8, years: 10 } # from the terms above: 8% interest, 10-year repayment
     lenders: [jn_bank, jmmb, ncb, first_global]
     ask_lender:
       - "Is ORBIT still open, and is there funding left?"
@@ -42,6 +44,7 @@ programmes:
       - "Concessional loans, grants, loan restructuring and collateral support"
       - "Credit collateral support of up to 80%, cash-secured, where buildings can no longer serve as collateral"
     through: "DBJ's approved financial institutions (AFIs) and microfinance institutions (MFIs). More AFIs joined in June 2026, including Victoria Mutual and Barita."
+    example: { rate: 8, years: 10 } # from the terms above: 8% interest, up to 10 years
     lenders: any
     ask_lender:
       - "Which window fits me: Refinance, Reboot or Rebuild?"

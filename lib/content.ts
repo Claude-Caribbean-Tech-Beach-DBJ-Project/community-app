@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
-import type { FinancialsContent, LessonsContent, QuestionsContent, ReadinessContent, SupportContent } from "./types";
+import type { FinancialsContent, LendersContent, LessonsContent, ProgrammesContent, QuestionsContent, ReadinessContent, SupportContent } from "./types";
 
 function loadYaml<T>(file: string): T {
   const full = path.join(process.cwd(), "content", file);
@@ -171,6 +171,60 @@ export const parishes = loadYaml<{ parishes: string[] }>("lenders.yaml").parishe
 export const lessons = loadYaml<LessonsContent>("lessons.yaml");
 export const support = loadYaml<SupportContent>("support.yaml");
 export const financialsContent = loadYaml<FinancialsContent>("financials.yaml");
+export const programmes = loadYaml<ProgrammesContent>("programmes.yaml");
+export const lenders = loadYaml<LendersContent>("lenders.yaml");
+export const optionsWords = loadYaml<OptionsWords>("options.yaml");
+
+/** Wording for "My options" (content/options.yaml). */
+export type OptionsWords = {
+  title: string;
+  intro: string;
+  empty: string;
+  empty_button: string;
+  possible_fit: string;
+  general_route: string;
+  why_title: string;
+  terms_title: string;
+  to_check_title: string;
+  ask_title: string;
+  not_for: string;
+  through: string;
+  source: string;
+  last_checked: string;
+  check_with_dbj: string;
+  reasons: Record<string, string>;
+  unanswered: string;
+  or: string;
+  get_formal: { title: string; text: string; button: string };
+  collateral_help: { title: string; ask: string };
+  grants_title: string;
+  grant_closed: string;
+  grant_open: string;
+  lenders: {
+    find: string;
+    hide: string;
+    parish_label: string;
+    in_parish: string;
+    islandwide: string;
+    check_branches: string;
+    none: string;
+    website: string;
+    phone: string;
+    named_for: string;
+    page_link: string;
+  };
+  choose: string;
+  chosen: string;
+  choose_other: string;
+  try_payment: string;
+  coach_question: string;
+  file_card_title: string;
+  file_card_text: string;
+  file_card_button: string;
+  lenders_page: { title: string; intro: string; type_all: string; parish_all: string };
+  summary_title: string;
+  summary_terms: string;
+};
 
 /** Lesson id → title (for the lender summary). */
 export const lessonTitles: Record<string, string> = Object.fromEntries(

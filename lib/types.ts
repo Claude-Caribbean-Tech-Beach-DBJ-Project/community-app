@@ -142,3 +142,40 @@ export type FinancialsContent = {
   owes_lines: Line[];
   results: Record<string, string>;
 };
+
+export type Programme = {
+  id: string;
+  name: string;
+  for: string;
+  fits: Conditions;
+  terms: string[];
+  through?: string;
+  lenders?: "any" | string[] | { type: string };
+  ask_lender?: string[];
+  check?: string;
+  not_for?: string;
+  example?: { rate: number; years: number };
+  open?: boolean;
+  closed_note?: string;
+  source: string;
+  last_checked: string;
+  status?: string;
+};
+
+export type ProgrammesContent = { programmes: Programme[]; grants: Programme[] };
+
+export type Lender = {
+  id: string;
+  name: string;
+  type: string;
+  parishes: "all" | "unknown" | string[];
+  website?: string;
+  phone?: string;
+  programmes?: string[];
+  source?: string;
+  branches_source?: string;
+  last_checked?: string;
+  status?: string;
+};
+
+export type LendersContent = { parishes: string[]; types: Record<string, string>; lenders: Lender[] };

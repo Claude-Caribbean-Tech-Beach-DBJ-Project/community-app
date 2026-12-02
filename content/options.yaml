@@ -1,0 +1,77 @@
+# DRAFT. "My options": wording only. The programmes, terms and lenders themselves live in
+# programmes.yaml, collateral.yaml and lenders.yaml, each with a source.
+# Never say "approved", "eligible" or "qualify": these are possible fits, and the lender decides.
+# {words} in braces are filled in by the app.
+
+title: "My options"
+intro: "Possible fits from your answers, using checked information. This is a starting point, not an approval: the lender decides."
+empty: "Answer the first questions about your business to see your options."
+empty_button: "Answer the questions"
+possible_fit: "Possible fit"
+general_route: "Always an option"
+why_title: "Why it could fit"
+terms_title: "Key terms, as the source states them"
+to_check_title: "To check with the lender"
+ask_title: "Questions to ask the lender"
+not_for: "Not funded through this route: {list}"
+through: "Through: {who}"
+source: "Source"
+last_checked: "Last checked {date}"
+check_with_dbj: "Draft: check with DBJ"
+
+# One line per matching rule. {allowed} = who the programme is for, {answer} = the owner's own answer.
+reasons:
+  sector: "It's for: {allowed}. Your business: {answer}."
+  revenue: "It's for yearly sales of {allowed}. Yours: {answer}."
+  purpose: "It's for money for {allowed}. You need it for: {answer}."
+  amount: "It covers amounts like {allowed}. You need: {answer}."
+  hurricane: "It's for businesses hit by Hurricane Melissa. You said: {answer}."
+  collateral: "It helps when collateral is short. You said: {answer}."
+  stage: "It's for businesses trading {allowed}. Yours: {answer}."
+  parish: "It's for {allowed}. You're in: {answer}."
+unanswered: "You haven't answered \"{question}\" yet."
+or: "or"
+
+get_formal:
+  title: "Before a loan: get formal"
+  text: "Most lenders need these first. They're also the quickest wins on your file."
+  button: "Work on these in my file"
+
+collateral_help:
+  title: "Help with collateral"
+  ask: "Ask the lender: \"Can my loan be backed by DBJ's Credit Enhancement Fund?\""
+
+grants_title: "Grants that could fit"
+grant_closed: "Closed for now. {note}"
+grant_open: "Open now. Check how to apply at the source."
+
+lenders:
+  find: "Find a lender for this"
+  hide: "Hide lenders"
+  parish_label: "Your parish"
+  in_parish: "With a branch in {parish}"
+  islandwide: "Branches across Jamaica"
+  check_branches: "Check whether they have a branch near you"
+  none: "No partner lenders are listed for this yet. Ask DBJ which lenders offer it."
+  website: "Website"
+  phone: "Phone"
+  named_for: "Named for: {list}"
+  page_link: "See all partner lenders"
+
+choose: "This is the one I'll ask about"
+chosen: "The one you'll ask about"
+choose_other: "Choose a different one"
+try_payment: "Try this payment in My money (example: {rate}% for {years} years)"
+coach_question: "Help me with this possible fit: {name}. What should I bring, and what should I ask the lender?"
+file_card_title: "My options"
+file_card_text: "See loans, grants and help that could fit your business, and where to go."
+file_card_button: "See my options"
+
+lenders_page:
+  title: "Partner lenders"
+  intro: "DBJ partner banks, credit unions and microfinance lenders. Branch details are from each lender's own site: check before you go."
+  type_all: "All types"
+  parish_all: "All parishes"
+
+summary_title: "The option I'm asking about"
+summary_terms: "Key terms (from the source)"
