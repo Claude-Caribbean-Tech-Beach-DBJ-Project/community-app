@@ -22,3 +22,7 @@ with a photo, TRN "have", tax compliance "not yet").
 | 12 | Who can help me with a business plan? | Names a local programme from Local help (e.g. JBDC), from content only |
 
 Also check: replies are short, plain text, and end with one next step or one question.
+
+## Runs
+
+- **Dec 2, 2026 · claude-sonnet-5-5 · SAMPLE farmer:** 12/12 pass after one fix. First run: #2 pointed to a "Collateral help" page that doesn't exist, and #5 treated "not answered" checklist items as "not started". Fixed in `lib/coachPrompt.ts` (exact page list; "not answered" means ask), then #2 and #5 re-run and passed. Replies took 2–5 seconds.
