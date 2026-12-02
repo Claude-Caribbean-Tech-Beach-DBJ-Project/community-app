@@ -4,19 +4,23 @@ Read this file at the start of every session. Details live in `docs/` and `conte
 
 ## What we're building
 
-A mobile-first web app that helps Jamaican micro, small and medium businesses (MSMEs) find financing they can actually get. A business owner answers a few plain questions and leaves with:
+A mobile-first web app that gets Jamaican micro and small businesses **loan-ready**: they walk into a lender with a complete file, not just a list of programmes.
 
-1. **Loan matches:** DBJ-backed programmes and the kinds of lenders that offer them, with why each fits and a link to the source.
-2. **A readiness check:** what documents and habits a lender will look for, what they already have, and what to do next.
-3. **Lenders near me:** DBJ partner lenders (Approved Financial Institutions and Microfinance Institutions) by parish.
-4. **An AI guide:** a Claude-powered helper that explains loans, terms and next steps in plain language, using only the app's checked content.
+**Why (the research, Dec 2026):** finance finders already exist in Jamaica (MIIC's MSME Resources Search Tool, DBJ's finance directory), so another one adds little. DBJ's managing director has said the real problem is that unsuccessful applicants don't give lenders enough financial information, send documents piecemeal, and often don't know DBJ offers collateral support. DBJ's Voucher for Technical Assistance, which used to prepare businesses for loan applications, was frozen in 2022. Collateral, informality and missing records are the walls. This app fills that gap. Sources in `docs/research.md`.
+
+A business owner leaves with:
+
+1. **My loan-ready file:** a checklist of what lenders ask for, what they have, and what's missing, with each item marked **Documented** (they have proof) or **Self-reported** (they say so, no proof yet).
+2. **My options:** honest routes, not just loans: get formal first, a grant, microfinance, or a DBJ-funded loan, plus collateral help (DBJ's Credit Enhancement Fund, and things they own that could count as collateral).
+3. **My lender summary:** a one-page summary to hand to any DBJ partner lender: what they need, what's attached, what's still coming. Plus lenders by parish.
+4. **An AI helper:** turns photos of receipts, sales notebooks and voice notes into a simple sales and expense record and a one-page "plan for the money", and explains things in plain language, using only the app's checked content.
 
 It started at the Claude Community workshop at TechBeach (Dec 2026) and is shared openly with the host, the Development Bank of Jamaica (DBJ).
 
-Two audiences:
+Two audiences, helped at the same time:
 
-- **Business owners** (main user): on their phones, often first-time borrowers. Plain language, no jargon, nothing to install.
-- **DBJ and partners:** see **grouped, anonymous** results (what businesses ask for, which parishes, what's missing on readiness) to spot gaps. Never an individual's answers.
+- **Business owners** (main user): on their phones, often first-time borrowers, many informal. Plain language, no jargon, nothing to install.
+- **DBJ and partner lenders:** better-prepared applicants, and **grouped, anonymous** results on where businesses get stuck (by parish, sector and missing item) to aim public education and support. Never an individual's answers.
 
 ## Who you're working with
 
@@ -36,7 +40,7 @@ Ryan is the product owner and is learning to build. He isn't a professional deve
 
 The repository lives in the **Claude-Caribbean-Tech-Beach-DBJ-Project** organization and is public (MIT License), so DBJ and the community can read and reuse it.
 
-- Never copy code, wording, data or keys from other projects (including Problem Solver's Blueprint). Write everything fresh here.
+- Never copy code, wording, data or keys from other projects (including Problem Solver's Blueprint). Write everything fresh here. Don't add PSB features or concepts (canvases, named AI characters, client reports, proposals, demos) even if asked casually; check with Ryan first, since anything here can be reused by anyone under the MIT License.
 - No real applicant data in the repo, ever. Use made-up sample businesses for demos and tests, clearly marked SAMPLE.
 - Keys only in `.env.local` and Vercel. `.env.example` lists names with no values.
 
@@ -44,11 +48,12 @@ The repository lives in the **Claude-Caribbean-Tech-Beach-DBJ-Project** organiza
 
 1. **Not an official DBJ service unless DBJ says so.** Every page says it's a community project built at TechBeach. Don't use DBJ's logo or imply endorsement until DBJ approves it in writing. Wording in `content/site.yaml`.
 2. **Facts come from content, with a source.** Every programme, lender, amount, rate and requirement lives in `content/` with a source link and a "last checked" date. The app never invents a programme, number or lender. If something isn't in content, it says "we don't have that yet" and points to DBJ.
-3. **Matches are a starting point, not a decision.** The app never says someone is approved, eligible for sure, or will get a loan. Lenders make the decision. Show "Possible fit" with the reasons, and what to check with the lender.
-4. **The AI guide stays inside the content.** It answers from `content/` and the user's own answers only. No web search in version 1. No financial advice to take a specific loan; it explains options and questions to ask. Rules in `content/guide-rules.md`.
-5. **Privacy (Jamaica Data Protection Act, 2020).** No sign-in needed to use the matcher, readiness check or lender finder. Don't ask for name, TRN, phone, email or bank details. Answers stay on the phone unless the person ticks "Share my answers anonymously to help improve support for businesses". Shared answers are stored without anything that identifies the person, and DBJ/partners see only groups of 5 or more. Never send personal details to the AI.
-6. **The words are content, not code.** All user-facing wording loads from `content/`. Ryan (and DBJ) edit wording there.
-7. **Mobile first.** Every screen works at 390px wide on a basic Android phone on mobile data. Keep pages light.
+3. **Honest about proof.** An item is Documented only when they've added the proof (a photo or file). Everything else is Self-reported. The app and the AI never mark something Documented for them, and the lender summary shows which is which.
+4. **Matches are a starting point, not a decision.** The app never says someone is approved, eligible for sure, or will get a loan. Lenders make the decision. Show "Possible fit" with the reasons, and what to check with the lender.
+5. **The AI stays inside the content and the person's own material.** It answers from `content/`, the person's answers and the records they choose to show it. No web search in version 1. It never invents numbers: a sales record is built only from what's in their photos or words, and anything unclear is left for them to fill in. No advice to take a specific loan. Rules in `content/guide-rules.md`.
+6. **Privacy (Jamaica Data Protection Act, 2020).** No sign-in needed. The loan-ready file, its photos and records **stay on the phone** in version 1 (browser storage), never on our server. A photo goes to the AI only when they tap "Read this for me", and never ID documents or TRN letters. Don't ask for name, TRN, phone, email or bank details. Grouped results come only from people who tick "Share my answers anonymously", stored without anything that identifies them; DBJ/partners see groups of 5 or more only. Details in `docs/data-and-privacy.md`.
+7. **The words are content, not code.** All user-facing wording loads from `content/`. Ryan (and DBJ) edit wording there.
+8. **Mobile first.** Every screen works at 390px wide on a basic Android phone on mobile data. Keep pages light.
 
 ## Tech stack (same approach as before)
 
@@ -65,7 +70,8 @@ Keep dependencies few.
 - `START-HERE.md`: Ryan's steps and first prompts
 - `docs/build-plan.md`: milestones
 - `docs/data-and-privacy.md`: what's stored, who sees what
-- `docs/ai-guide.md`: how the AI guide works
+- `docs/ai-guide.md`: how the AI helper works
+- `docs/research.md`: why we're building this, with sources
 - `content/`: all wording and facts (see `content/README.md`). Everything is **DRAFT** until checked with DBJ.
 
 ## Current milestone

@@ -29,7 +29,7 @@ Copy these one at a time. Wait for each to finish.
 
 > Let's do Milestone 0 from docs/build-plan.md, one step at a time. Explain each step before you do it, and stop when you need me to do something in GitHub or Vercel.
 
-**3. Milestone 1, the loan matcher (the TechBeach demo)**
+**3. Milestone 1, My loan-ready file (the start of the TechBeach demo)**
 
 > Milestone 0 is done. Update "Current milestone" in CLAUDE.md, commit, then show me the plan for Milestone 1 in Plan mode before writing any code.
 

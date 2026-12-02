@@ -1,0 +1,26 @@
+# DRAFT. Ryan and DBJ to review.
+title: "Collateral help"
+intro: "Collateral is something the lender can claim if a loan isn't repaid. Not having enough stops a lot of loans, but there are ways around it."
+
+guarantee:
+  name: "DBJ's Credit Enhancement Fund (CEF)"
+  what: "A partial guarantee DBJ gives your lender, so the lender takes less risk when you're short on collateral. It's not money paid to you."
+  how: "Ask your lender: 'Can my loan be backed by DBJ's Credit Enhancement Fund?' Ask about the fee."
+  source: "https://jis.gov.jm/msmes-urged-to-tap-into-dbj-credit-enhancement-facility/"
+  last_checked: 2026-12-02
+  status: draft
+
+movable:
+  what: "Jamaica lets businesses use things they own, not just land or a house, as security. Lenders register it on the national collateral registry (under SIPPA)."
+  list_prompt: "What does your business own? Tap any that apply."
+  examples:
+    - { id: vehicle, label: "Vehicle" }
+    - { id: equipment, label: "Equipment or machinery" }
+    - { id: stock, label: "Stock or inventory" }
+    - { id: receivables, label: "Money customers owe you (invoices)" }
+    - { id: savings, label: "Savings or investments" }
+    - { id: crops_livestock, label: "Crops or livestock" }
+  note: "Each lender decides what it accepts and how much it's worth. List them in your summary so you can ask."
+  source: "https://www.miic.gov.jm/node/3290"
+  last_checked: 2026-12-02
+  status: draft
