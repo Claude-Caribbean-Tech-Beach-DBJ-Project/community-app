@@ -28,6 +28,26 @@ export type SiteContent = {
   summary: SummaryWords;
   learn: LearnWords;
   help: HelpWords;
+  coach: CoachWords;
+  dbj_contact: { name: string; phone: string; email: string; website: string };
+};
+
+export type CoachWords = {
+  title: string;
+  intro: string;
+  label: string;
+  privacy: string;
+  starters: string[];
+  placeholder: string;
+  send: string;
+  thinking: string;
+  limit_reached: string;
+  resting: string;
+  declined: string;
+  dbj_line: string;
+  open_button: string;
+  start_over: string;
+  not_saved: string;
 };
 
 export type LearnWords = {
@@ -132,6 +152,9 @@ export type FileWords = {
 };
 
 export const site = loadYaml<SiteContent>("site.yaml");
+/** DBJ's phone and website, for "contact DBJ" lines. */
+export const dbjContact = { phone: site.dbj_contact.phone, website: site.dbj_contact.website };
+
 export const questions = loadYaml<QuestionsContent>("questions.yaml");
 export const readiness = loadYaml<ReadinessContent>("readiness.yaml");
 export const parishes = loadYaml<{ parishes: string[] }>("lenders.yaml").parishes;

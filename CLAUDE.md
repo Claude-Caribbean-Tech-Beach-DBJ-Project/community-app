@@ -76,14 +76,13 @@ Keep dependencies few.
 
 ## Current milestone
 
-**Milestone 1: My loan-ready file**: built and tested in the preview. Still to do: Ryan's "done when" test on his phone via Vercel. Next: Milestone 2 (My options).
+**Built and live on Vercel:** My loan-ready file (`/start`, `/file/guide`, `/file`), the lender summary (`/file/summary`), Learn the basics (`/learn`), Local help (`/help`) and the AI coach (`/coach`, `app/api/coach/route.ts`).
 
-- Screens: `/start` (questions), `/file/guide` (coach-style walk-through), `/file` (My file).
-- Logic in `lib/readiness.ts` (tested in `tests/`). The file lives on the phone (`lib/storage.ts`, IndexedDB), shared by all screens through `lib/useLoanFile.ts`.
+**Next:** Milestone 2, My options (matching programmes and lenders by parish). See `docs/build-plan.md` → Status.
+
+- Logic lives in `lib/` (readiness, summary, recommend, coach) and is tested in `tests/`. The file lives on the phone (`lib/storage.ts`), shared by all screens through `lib/useLoanFile.ts`.
+- The coach's hard cost cap is the spend limit on the Anthropic workspace; keys only in `.env.local` and Vercel.
 - Coaching is built fresh for this app (no PSB code, no named character; Ryan's decision, Dec 2).
-
-Milestone 0 is built. Still to confirm: the Vercel address opens on Ryan's phone.
-
-Note: the local dev server reads `content/` once at start. After editing content, restart the preview to see the change (Vercel rebuilds on every push).
+- The local dev server reads `content/` once at start: restart the preview after editing content.
 
 Update this section when the focus changes.

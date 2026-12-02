@@ -73,6 +73,13 @@ async function LessonBody({ params }: { params: PageProps<"/learn/[id]">["params
 
       <LessonCheck lesson={lesson} words={words} />
 
+      <Link
+        href="/coach"
+        className="mt-4 flex min-h-12 items-center justify-center rounded-xl bg-brand/10 px-6 font-semibold text-brand"
+      >
+        {site.coach.open_button} →
+      </Link>
+
       <section className="mt-6 text-sm text-muted">
         <h2 className="font-semibold">{words.sources}</h2>
         <ul className="mt-1 space-y-1 break-all">

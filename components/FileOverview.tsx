@@ -15,6 +15,7 @@ type Props = {
   ui: UiWords;
   howItWorks: SiteContent["how_it_works"];
   summaryButton: string;
+  coachButton: string;
   lessons: Lesson[];
   programmes: SupportProgramme[];
   learnWords: LearnWords;
@@ -29,6 +30,7 @@ export default function FileOverview({
   ui,
   howItWorks,
   summaryButton,
+  coachButton,
   lessons,
   programmes,
   learnWords,
@@ -78,6 +80,12 @@ export default function FileOverview({
           className="mt-4 flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-brand px-6 text-lg font-semibold text-brand"
         >
           {summaryButton} →
+        </Link>
+        <Link
+          href="/coach"
+          className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl bg-brand/10 px-6 text-lg font-semibold text-brand"
+        >
+          {coachButton} →
         </Link>
       </section>
 

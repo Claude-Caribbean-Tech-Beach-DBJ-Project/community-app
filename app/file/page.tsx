@@ -12,6 +12,7 @@ export default function FilePage() {
       <p className="mt-2 leading-relaxed text-muted">{readiness.intro}</p>
       <FileOverview readiness={readiness} words={site.file} ui={site.ui} howItWorks={site.how_it_works}
         summaryButton={site.summary.open_button}
+        coachButton={site.coach.open_button}
         lessons={lessons.lessons}
         programmes={support.programmes}
         learnWords={site.learn}

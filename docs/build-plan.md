@@ -14,6 +14,10 @@ Each milestone ends with something Ryan can open on his phone. Commit and deploy
 
 **Done when:** the home page is live on a Vercel address and opens on Ryan's phone.
 
+## Status (Dec 2, 2026)
+
+Built and live: Milestone 0, Milestone 1 (My loan-ready file), the **lender summary** (Milestone 3's one-page PDF), **Learn the basics + Local help** (new), and the **AI coach** (part of Milestone 4). Still to do: Milestone 2 (My options: matching programmes and lenders by parish), the AI helper's photo reading and plan drafting, and Milestone 5.
+
 ## Milestone 1: My loan-ready file
 
 - A few questions first (`content/questions.yaml`: parish, kind of business, how long trading, rough sales, what the money is for, hurricane impact, amount, collateral), one per screen, big tap targets, Back.

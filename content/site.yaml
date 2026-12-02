@@ -126,6 +126,28 @@ help:
   filter_all: "All"
   home_link: "Find local help"
 
+# The AI coach. Rules for how it talks are in guide-rules.md.
+coach:
+  title: "Ask the coach"
+  intro: "Ask anything about getting loan-ready. The coach knows your checklist, and only uses this app's checked information."
+  label: "AI coach. It can make mistakes. Check with the lender or DBJ."
+  privacy: "Please don't type your name, TRN, phone, email or bank details. You don't need them here."
+  starters:
+    - "What should I do first?"
+    - "What is collateral, and what if I don't have enough?"
+    - "What will the lender ask me?"
+    - "How do I start keeping records?"
+  placeholder: "Type your question"
+  send: "Send"
+  thinking: "The coach is thinking…"
+  limit_reached: "That's the limit for this visit. Your file, lessons and summary still work. For more help, contact DBJ."
+  resting: "The coach is resting right now. Your file, lessons and summary still work."
+  declined: "The coach can't help with that one. Try asking about your loan-ready file, or contact DBJ."
+  dbj_line: "DBJ: {phone} · {website}"
+  open_button: "Ask the coach"
+  start_over: "Clear this chat"
+  not_saved: "This chat isn't saved. It's cleared when you leave the page."
+
 results:
   possible_fit: "Possible fit"
   not_a_decision: "This is a starting point, not an approval. The lender decides."

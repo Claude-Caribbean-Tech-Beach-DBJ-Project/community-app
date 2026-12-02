@@ -13,7 +13,13 @@ Name, TRN, phone, email, home address, bank account numbers, ID numbers. The che
 - Photos never leave the phone unless the person shares the summary themselves, or taps "Read this for me" (below).
 - No photos at all for ID, TRN or tax letters (`photo_proof: false` in `readiness.yaml`). Those items can only be ticked "Have it" (Self-reported), with a note to bring the original to the lender. So the phone never holds pictures of ID cards or TRN documents because of this app.
 
-## The AI helper (Milestone 4)
+## The AI coach (live)
+
+- Only when the person sends a question. The server sends Claude: the rules and checked content, the person's answers and checklist as ids (turned into the app's own words on the server), which items have proof (ids only, never the photos), lessons done, and the chat with phone numbers, emails and TRN-like numbers removed.
+- Nothing is saved: the chat lives in the page's memory and is gone when they leave. The server keeps no chat log; errors are logged without the conversation.
+- A per-device hourly limit uses the request's IP address in the server's memory only, for that hour. It is never stored or logged.
+
+## The AI helper (later: reading photos)
 
 - Only on a tap. The server sends Claude: the checked content, their answers, and the one photo or typed text they chose. Nothing is saved on the server afterwards (no chat log, no photo).
 - Allowed photos: receipts, sales or expense notebooks, invoices, quotes, bank statement pages. **Before a bank statement photo, the app asks them to cover the account number** (a finger or a slip of paper is fine). The app asks them not to send ID cards or TRN letters, and the AI ignores account, ID and TRN numbers if it sees them.
