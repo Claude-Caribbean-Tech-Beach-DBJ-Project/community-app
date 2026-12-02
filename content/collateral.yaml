@@ -20,6 +20,12 @@ movable:
     - { id: receivables, label: "Money customers owe you (invoices)" }
     - { id: savings, label: "Savings or investments" }
     - { id: crops_livestock, label: "Crops or livestock" }
+    - { id: property, label: "Land or a building" }
+    - { id: life_insurance, label: "A life insurance policy" }
+    - { id: shares, label: "Shares or other investments" }
+  # Lenders' own examples of security (DBJ how-to-apply page): cash, securities, assigned life
+  # insurance, shares, real estate, motor vehicle title, plant and machinery.
+  examples_source: "https://dbankjm.com/how-to-apply/"
   note: "Each lender decides what it accepts and how much it's worth. List them in your summary so you can ask."
   source: "https://www.miic.gov.jm/node/3290"
   last_checked: 2026-12-02

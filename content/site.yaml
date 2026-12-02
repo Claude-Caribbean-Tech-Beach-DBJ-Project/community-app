@@ -20,6 +20,17 @@ results:
   check_with_dbj: "Check with DBJ"
   nothing_fits: "Nothing matched exactly. That's common. Keep building your loan-ready file, then talk to a lender or DBJ about your options."
 
+how_it_works:
+  title: "What happens at the lender"
+  steps:
+    - "You visit a DBJ partner lender (a bank, credit union or microfinance lender) and ask for a DBJ-funded loan."
+    - "The lender looks at your project. If it's a good fit, the lender applies to DBJ for the money."
+    - "DBJ checks it too. If it agrees, the money comes to you through your lender."
+  tip: "Every lender has its own list. Ask their business banker what they need from you."
+  source: "https://dbankjm.com/how-to-apply/"
+  last_checked: 2026-12-02
+  status: draft
+
 privacy: >-
   We don't ask for your name or contact details. Your answers stay on this
   phone unless you choose to share them anonymously. (Full notice to come
@@ -28,9 +39,9 @@ privacy: >-
 dbj_contact:
   name: "Development Bank of Jamaica"
   address: "11A–15 Oxford Road, Kingston 5"
-  phone: "(876) 929-4000 / (876) 619-4000"
+  phone: "(876) 929-4000"
   email: "mail@dbankjm.com"
   website: "https://www.dbankjm.com"
-  source: "https://www.my-island-jamaica.com/development_bank_of_jamaica.html"
+  source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
   last_checked: 2026-12-02
   status: draft # confirm with DBJ

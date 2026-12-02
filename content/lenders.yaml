@@ -1,6 +1,7 @@
-# DRAFT. A starter list only, from public news. The full, current list of DBJ partner
-# lenders must come from DBJ (https://www.dbankjm.com). Confirm each one before real users.
+# DRAFT. Names from DBJ's AFI page (undated, checked Dec 2, 2026) plus a few from news.
+# Confirm each one with DBJ before real users.
 # parishes: "all" = branches islandwide (check the lender's branch finder).
+# parishes: unknown = DBJ doesn't say; the app shows "check their branches". Don't guess.
 
 parishes:
   - Kingston
@@ -78,7 +79,7 @@ lenders:
     last_checked: 2026-12-02
     status: draft
 
-  - id: dolla
+  - id: dolla # in news as DBJ-accredited; not on DBJ's AFI page (Dec 2, 2026). Confirm with DBJ.
     name: "Dolla Financial Services"
     type: mfi
     parishes: all
@@ -87,8 +88,236 @@ lenders:
     last_checked: 2026-12-02
     status: draft
 
-  # Also named in news as DBJ-accredited microfinance lenders (add details once confirmed):
-  # C&WJ Co-operative Credit Union, EduCom Co-operative Credit Union, McKayla Financial Services,
-  # COK Sodality Co-operative Credit Union, BULL Investments, First Heritage Co-operative Credit Union,
-  # JN Bank Small Business Loans, Wilco Finance, LASCO Microfinance.
+  # From DBJ's AFI page: approved financial institutions
+
+  - id: cibc
+    name: "CIBC FirstCaribbean"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: citibank
+    name: "Citibank N.A."
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: cok_sodality
+    name: "COK Sodality Co-operative Credit Union"
+    type: credit_union
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: cu_fund_managers
+    name: "Credit Union Fund Managers"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: first_heritage
+    name: "First Heritage Co-operative Credit Union"
+    type: credit_union
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: cu_league
+    name: "Jamaica Co-operative Credit Union League"
+    type: credit_union
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: jdf_cu
+    name: "Jamaica Defence Force (JDF) Co-operative Credit Union"
+    type: credit_union
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: jmmb_merchant
+    name: "JMMB Merchant Bank"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: jn_fund_managers
+    name: "JN Fund Managers"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: mayberry
+    name: "Mayberry Investments"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: exim
+    name: "National Export-Import (EXIM) Bank of Jamaica"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: peoples_coop
+    name: "National People's Co-operative Bank of Jamaica"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: ncb_capital
+    name: "NCB Capital Markets"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: ncb_cu
+    name: "NCB Co-operative Credit Union"
+    type: credit_union
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: palisadoes_cu
+    name: "Palisadoes Co-operative Credit Union"
+    type: credit_union
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: proven
+    name: "Proven Wealth"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: sagicor_bank
+    name: "Sagicor Bank Jamaica"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: sagicor_investments
+    name: "Sagicor Investments Jamaica"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: vm_wealth
+    name: "VM Wealth Management"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: vmbs
+    name: "Victoria Mutual Building Society (VMBS)"
+    type: afi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  # From DBJ's AFI page: microfinance institutions
+  # (Access Financial Services and First Heritage are listed above.)
+
+  - id: jn_small_business
+    name: "JN Small Business Loans"
+    type: mfi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: micro_credit
+    name: "Micro Credit"
+    type: mfi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: st_elizabeth_cu
+    name: "St. Elizabeth Co-operative Credit Union"
+    type: mfi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: st_thomas_cu
+    name: "St. Thomas Co-operative Credit Union"
+    type: mfi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: mckayla
+    name: "McKayla Financial Services"
+    type: mfi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: first_union
+    name: "First Union Financial Company"
+    type: mfi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: proactive
+    name: "Proactive Financial Services"
+    type: mfi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: bull
+    name: "BULL Investments"
+    type: mfi
+    parishes: unknown
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  # Named in news as DBJ-accredited microfinance lenders but not on DBJ's AFI page (Dec 2, 2026).
+  # Ask DBJ before adding: C&WJ Co-operative Credit Union, EduCom Co-operative Credit Union,
+  # Wilco Finance, LASCO Microfinance.
   # Source: https://www.jamaicaobserver.com/business/ready-to-roll-mfis-dbj-now-offering-entertainment-loans-with-refreshed-terms/

@@ -97,14 +97,28 @@ programmes:
     for: "The general route: DBJ lends to banks and credit unions, which lend to businesses, often at lower rates."
     fits: {} # always shown last when there are fewer than 3 matches
     terms:
-      - "Each lender sets its own requirements"
-      - "Ask specifically for a DBJ-funded loan"
+      - "Up to 90% financing for small and medium businesses; you bring the rest"
+      - "Interest currently 9.5% to 10% (DBJ's page gives no date for this; ask the lender)"
+      - "Up to 10 years to repay"
+      - "Up to 24 months before you start repaying the loan amount (moratorium on principal)"
+      - "Commitment fee of 1% plus GCT"
+      - "Each lender sets its own security (collateral) requirements"
+    can_fund: "Building or expanding premises, crops and livestock, machinery, equipment and software, permanent working capital, renovation, energy saving and renewables, tourism attractions and wellness projects."
+    not_for: "Buying a business, property to rent or speculate on, overdrafts or revolving credit, or refinancing an existing loan."
+    how_it_works:
+      - "You visit a partner lender (AFI) and ask for a DBJ loan."
+      - "The lender looks at your project. If it's a good fit, the lender applies to DBJ for the money."
+      - "DBJ checks it too. If it agrees, DBJ sends the money through your lender."
     through: "DBJ's approved financial institutions"
     lenders: any
     ask_lender:
       - "Do you offer DBJ-funded business loans?"
       - "Which DBJ programmes are open right now?"
-    source: "https://jm.scotiabank.com/corporate-commercial/financing/development-bank-of-jamaica.html"
+      - "What security do you need, and can DBJ's guarantee cover part of it?"
+    source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    sources_more:
+      - "https://dbankjm.com/how-to-apply/"
+      - "https://jm.scotiabank.com/corporate-commercial/financing/development-bank-of-jamaica.html"
     last_checked: 2026-12-02
     status: draft
 
