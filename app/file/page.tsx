@@ -10,7 +10,9 @@ export default function FilePage() {
     <ScreenShell>
       <h1 className="text-3xl font-bold leading-tight">{site.file.title}</h1>
       <p className="mt-2 leading-relaxed text-muted">{readiness.intro}</p>
-      <FileOverview readiness={readiness} words={site.file} ui={site.ui} howItWorks={site.how_it_works} />
+      <FileOverview readiness={readiness} words={site.file} ui={site.ui} howItWorks={site.how_it_works}
+        summaryButton={site.summary.open_button}
+      />
       <div className="mt-10">
         <Disclaimer text={site.disclaimer} />
       </div>

@@ -13,12 +13,13 @@ type Props = {
   words: FileWords;
   ui: UiWords;
   howItWorks: SiteContent["how_it_works"];
+  summaryButton: string;
 };
 
 const linkButton =
   "flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-lg font-semibold text-white";
 
-export default function FileOverview({ readiness, words, ui, howItWorks }: Props) {
+export default function FileOverview({ readiness, words, ui, howItWorks, summaryButton }: Props) {
   const loan = useLoanFile();
   const { file, proofs } = loan;
 
@@ -59,6 +60,12 @@ export default function FileOverview({ readiness, words, ui, howItWorks }: Props
           <div className="h-full bg-brand" style={{ width: `${p.total ? (p.ready / p.total) * 100 : 0}%` }} />
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted">{words.progress_help}</p>
+        <Link
+          href="/file/summary"
+          className="mt-4 flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-brand px-6 text-lg font-semibold text-brand"
+        >
+          {summaryButton} →
+        </Link>
       </section>
 
       <section className="mt-6">

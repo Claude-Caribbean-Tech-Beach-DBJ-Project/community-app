@@ -25,6 +25,36 @@ export type SiteContent = {
   how_it_works: { title: string; steps: string[]; tip: string; source: string };
   ui: UiWords;
   file: FileWords;
+  summary: SummaryWords;
+};
+
+export type SummaryWords = {
+  open_button: string;
+  title: string;
+  subtitle: string;
+  prepared_on: string;
+  fill_in: string[];
+  business_title: string;
+  checklist_title: string;
+  checklist_counts: string;
+  col_item: string;
+  col_status: string;
+  original_in_person: string;
+  proof_files: string;
+  pdf_on_request: string;
+  lessons_title: string;
+  ask_title: string;
+  ask_lender: string[];
+  footer: string;
+  include_photos: string;
+  include_photos_help: string;
+  photo_caption: string;
+  print_button: string;
+  print_help: string;
+  share_button: string;
+  copied: string;
+  back: string;
+  empty: string;
 };
 
 export type UiWords = {

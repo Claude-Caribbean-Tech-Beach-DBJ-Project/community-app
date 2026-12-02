@@ -1,10 +1,12 @@
-# DRAFT. One question per screen. Ids are used by the matching rules; change the words freely, not the ids.
+# DRAFT. One question per screen. "short" is the label on the lender summary; a choice's "summary" (optional) replaces its label there. Ids are used by the matching rules; change the words freely, not the ids.
 questions:
   - id: parish
+    short: "Parish" # used on the lender summary
     ask: "Which parish is your business in?"
     type: parish # list comes from lenders.yaml → parishes
 
   - id: sector
+    short: "Kind of business" # used on the lender summary
     ask: "What kind of business is it?"
     choices:
       - { id: agriculture, label: "Farming or fishing" }
@@ -18,6 +20,7 @@ questions:
       - { id: other, label: "Something else" }
 
   - id: stage
+    short: "Trading for" # used on the lender summary
     ask: "How long have you been trading?"
     choices:
       - { id: idea, label: "Not started yet" }
@@ -26,6 +29,7 @@ questions:
       - { id: over_3, label: "More than 3 years" }
 
   - id: revenue
+    short: "Yearly sales (rough)" # used on the lender summary
     ask: "Roughly how much does the business bring in a year?"
     help: "A rough guess is fine."
     choices:
@@ -35,6 +39,7 @@ questions:
       - { id: over_425m, label: "Over J$425 million" }
 
   - id: purpose
+    short: "Money is for" # used on the lender summary
     ask: "What do you need the money for?"
     choices:
       - { id: equipment, label: "Equipment or machinery" }
@@ -46,6 +51,7 @@ questions:
       - { id: digital, label: "Going digital" }
 
   - id: hurricane
+    short: "Hurricane Melissa" # used on the lender summary
     ask: "Was your business affected by Hurricane Melissa?"
     choices:
       - { id: badly, label: "Yes, badly disrupted" }
@@ -53,6 +59,7 @@ questions:
       - { id: no, label: "No" }
 
   - id: amount
+    short: "Amount needed" # used on the lender summary
     ask: "About how much do you need?"
     choices:
       - { id: under_1m, label: "Under J$1 million" }
@@ -62,9 +69,10 @@ questions:
       - { id: over_50m, label: "Over J$50 million" }
 
   - id: collateral
+    short: "Collateral" # used on the lender summary
     ask: "Do you have collateral (property, vehicle or savings) you could offer?"
     choices:
       - { id: yes, label: "Yes" }
       - { id: some, label: "Some" }
       - { id: no, label: "No" }
-      - { id: unsure, label: "Not sure what that means" }
+      - { id: unsure, label: "Not sure what that means", summary: "Not sure yet" }

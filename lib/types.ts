@@ -7,11 +7,13 @@ export type Answers = Record<string, string>;
 /** Same format as a programme's `fits`: question id → allowed answer ids. */
 export type Conditions = Record<string, string[]>;
 
-export type Choice = { id: string; label: string };
+export type Choice = { id: string; label: string; summary?: string };
 
 export type Question = {
   id: string;
   ask: string;
+  /** Label on the lender summary, e.g. "Parish". */
+  short: string;
   help?: string;
   type?: "parish";
   choices?: Choice[];
@@ -61,6 +63,8 @@ export type ItemChoice = "have" | "not_yet";
 export type LoanReadyFile = {
   answers: Answers;
   items: Record<string, ItemChoice>;
+  /** Ids of short lessons they've marked done. */
+  lessons?: string[];
 };
 
 export type ItemStatus = "documented" | "self_reported" | "not_yet" | "unanswered";

@@ -51,6 +51,47 @@ file:
   start_over: "Start over"
   start_over_confirm: "Delete everything in your file, including photos? This can't be undone."
 
+# The one-page summary the owner can save as a PDF and hand to a loan officer.
+summary:
+  open_button: "My lender summary"
+  title: "Loan-ready summary"
+  subtitle: "Prepared by the business owner with a free community tool."
+  prepared_on: "Prepared on {date}"
+  fill_in: # blank lines, filled in by hand: the app never collects these
+    - "Business name"
+    - "Owner"
+    - "Phone"
+  business_title: "The business"
+  checklist_title: "What I have ready"
+  checklist_counts: "{ready} of {total} ready · {documented} with proof"
+  col_item: "Item"
+  col_status: "Status"
+  original_in_person: "Original will be shown in person."
+  proof_files: "Proof: {files}"
+  pdf_on_request: "(available on request)"
+  lessons_title: "Short lessons I've completed"
+  ask_title: "Questions I'd like to ask"
+  ask_lender:
+    - "Which DBJ-funded loans do you offer right now, and which could fit my business?"
+    - "What security (collateral) will you need, and can DBJ's guarantee cover part of it?"
+    - "What else do you need from me, and in what form?"
+    - "What will my total monthly payment be, including all fees?"
+    - "About how long does a decision usually take?"
+  footer: >-
+    Made with a free community tool built at TechBeach. This is not a Development Bank
+    of Jamaica (DBJ) document and not an approval. "Documented" means the owner added a
+    photo or file as proof; "Self-reported" means the owner says they have it.
+    The lender makes all decisions.
+  include_photos: "Add my proof photos as extra pages"
+  include_photos_help: "Off by default. Photos only leave this phone if you print or share them."
+  photo_caption: "Proof for: {item}"
+  print_button: "Save as PDF or print"
+  print_help: "On Android: tap the button, then choose \"Save as PDF\" as the printer."
+  share_button: "Share as text (WhatsApp)"
+  copied: "Copied. Paste it into a message."
+  back: "Back to my file"
+  empty: "Answer the first questions to make your summary."
+
 results:
   possible_fit: "Possible fit"
   not_a_decision: "This is a starting point, not an approval. The lender decides."
