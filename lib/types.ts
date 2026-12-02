@@ -66,6 +66,8 @@ export type LoanReadyFile = {
   items: Record<string, ItemChoice>;
   /** Ids of short lessons they've marked done. */
   lessons?: string[];
+  /** "My money": the owner's draft financials (see lib/financials.ts). */
+  financials?: import("./financials").Financials;
 };
 
 export type ItemStatus = "documented" | "self_reported" | "not_yet" | "unanswered";
@@ -99,3 +101,44 @@ export type SupportProgramme = {
 };
 
 export type SupportContent = { topics: Record<string, string>; programmes: SupportProgramme[] };
+
+type Line = { id: string; label: string };
+
+export type FinancialsContent = {
+  title: string;
+  short_title: string;
+  draft_label: string;
+  card_text: string;
+  card_start: string;
+  card_continue: string;
+  card_edit: string;
+  not_given: string;
+  currency: string;
+  amount_placeholder: string;
+  steps: {
+    intro: { title: string; body: string[]; button: string };
+    sales: { title: string; help: string };
+    costs: { title: string; help: string };
+    you: { title: string; help: string; owner_pay: string; loan_payments: string };
+    seasons: {
+      title: string;
+      help: string;
+      normal: string;
+      slow: string;
+      busy: string;
+      slow_amount: string;
+      busy_amount: string;
+      same_hint: string;
+    };
+    cash: { title: string; help: string; label: string };
+    owns: { title: string; help: string };
+    owes: { title: string; help: string };
+  };
+  months: string[];
+  sales_lines: Record<string, Line[]>;
+  variable_cost: Record<string, string>;
+  cost_lines: Line[];
+  owns_lines: Line[];
+  owes_lines: Line[];
+  results: Record<string, string>;
+};

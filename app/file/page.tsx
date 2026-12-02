@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import FileOverview from "@/components/FileOverview";
 import { Disclaimer, ScreenShell } from "@/components/ui";
-import { lessons, readiness, site, support } from "@/lib/content";
+import { financialsContent, lessons, readiness, site, support } from "@/lib/content";
 
 export const metadata: Metadata = { title: `${site.file.title} · ${site.name}` };
 
@@ -14,6 +14,12 @@ export default function FilePage() {
         summaryButton={site.summary.open_button}
         coachButton={site.coach.open_button}
         coachAsk={{ label: site.coach.ask_about_button, template: site.coach.ask_about }}
+        moneyCard={{
+          title: financialsContent.title,
+          text: financialsContent.card_text,
+          start: financialsContent.card_start,
+          open: financialsContent.card_continue,
+        }}
         lessons={lessons.lessons}
         programmes={support.programmes}
         learnWords={site.learn}

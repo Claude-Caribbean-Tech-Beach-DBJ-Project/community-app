@@ -6,7 +6,9 @@ import type { SiteContent, UiWords } from "@/lib/content";
 import { fill } from "@/lib/readiness";
 import type { Proof } from "@/lib/storage";
 import { buildSummary, summaryText } from "@/lib/summary";
-import type { Question, ReadinessContent } from "@/lib/types";
+import { hasMoneyPicture } from "@/lib/financials";
+import type { FinancialsContent, Question, ReadinessContent } from "@/lib/types";
+import { MoneyReport } from "./MoneyResults";
 import { useLoanFile } from "@/lib/useLoanFile";
 
 type Props = {
@@ -16,6 +18,7 @@ type Props = {
   ui: UiWords;
   /** Lesson id → title, for "lessons I've completed". */
   lessonTitles: Record<string, string>;
+  financials: FinancialsContent;
 };
 
 const statusStyle = {
@@ -25,7 +28,7 @@ const statusStyle = {
   unanswered: "text-muted",
 };
 
-export default function LenderSummary({ questions, readiness, words, ui, lessonTitles }: Props) {
+export default function LenderSummary({ questions, readiness, words, ui, lessonTitles, financials }: Props) {
   const { file, proofs } = useLoanFile();
   const [withPhotos, setWithPhotos] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -196,6 +199,15 @@ export default function LenderSummary({ questions, readiness, words, ui, lessonT
 
         <footer className="mt-4 border-t border-black/20 pt-2 text-xs text-muted">{words.footer}</footer>
       </article>
+
+      {file.financials && hasMoneyPicture(file.financials) && (
+        <article className="money-page mt-6 rounded-2xl bg-white p-5 text-[15px] leading-snug ring-1 ring-black/10">
+          <h2 className="text-xl font-bold">{financials.results.summary_title}</h2>
+          <p className="mt-1 rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold">{financials.draft_label}</p>
+          <MoneyReport f={file.financials} content={financials} startMonth={new Date().getMonth()} compact />
+          <footer className="mt-4 border-t border-black/20 pt-2 text-xs text-muted">{words.footer}</footer>
+        </article>
+      )}
 
       {withPhotos &&
         photoPages.map((p) => (

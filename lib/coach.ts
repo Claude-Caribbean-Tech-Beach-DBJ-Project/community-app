@@ -23,9 +23,25 @@ export type CoachProfile = {
   documented: string[];
   /** Lesson ids marked done. */
   lessons: string[];
+  /** Draft financial totals (numbers only), if they've made them. See lib/financials.ts → coachTotals. */
+  money?: Record<string, number>;
+};
+
+const MONEY_FIELDS: Record<string, string> = {
+  monthlySales: "Money in, normal month",
+  monthlyCosts: "Business costs, normal month",
+  ownerPay: "Owner takes out each month",
+  loanPayments: "Existing loan payments each month",
+  leftNormalMonth: "Left in a normal month",
+  leftSlowestMonth: "Left in the slowest month",
+  lowestBankBalance: "Lowest bank balance, counting today and the next 12 months",
+  cashNow: "Cash and bank today",
+  owns: "Business owns (total)",
+  owes: "Business owes (total)",
 };
 
 const REMOVED = "[removed]";
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 /**
  * Take out obvious personal details before anything reaches the AI:
@@ -104,6 +120,23 @@ export function ownerContext(
             ? readiness.labels.not_yet
             : "Not answered yet";
       lines.push(`- ${item.label}: ${status}`);
+    }
+  }
+
+  // Draft financials: known fields, finite numbers only, so no text can slip in.
+  const money = p.money && typeof p.money === "object" ? (p.money as Record<string, unknown>) : null;
+  if (money) {
+    const rows: string[] = [];
+    for (const [key, label] of Object.entries(MONEY_FIELDS)) {
+      const v = money[key];
+      if (typeof v === "number" && Number.isFinite(v) && Math.abs(v) < 1e12) {
+        rows.push(`- ${label}: J$${Math.round(v).toLocaleString("en-US")}`);
+      }
+    }
+    const m = money.slowestMonth;
+    if (typeof m === "number" && Number.isInteger(m) && m >= 0 && m < 12) rows.push(`- Slowest month: ${MONTHS[m]}`);
+    if (rows.length) {
+      lines.push("", "Their DRAFT financials (typed by the owner, not verified; amounts in J$):", ...rows);
     }
   }
 

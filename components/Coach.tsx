@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import type { SiteContent } from "@/lib/content";
 import { COACH_LIMITS, COACH_SIGNAL, type ChatMessage, type CoachProfile } from "@/lib/coach";
 import { fill } from "@/lib/readiness";
+import { coachTotals, hasMoneyPicture } from "@/lib/financials";
 import { takeCoachDraft, useLoanFile } from "@/lib/useLoanFile";
 
 type Props = { words: SiteContent["coach"]; dbj: { phone: string; website: string } };
@@ -29,6 +30,10 @@ export default function Coach({ words, dbj }: Props) {
       items: file?.items ?? {},
       documented: [...new Set(proofs.map((p) => p.itemId))],
       lessons: file?.lessons ?? [],
+      money:
+        file?.financials && hasMoneyPicture(file.financials)
+          ? coachTotals(file.financials, new Date().getMonth())
+          : undefined,
     };
   }
 

@@ -6,7 +6,9 @@ import { fill, firstUnanswered, nextSteps, progress, visibleGroups } from "@/lib
 import { helpForItem } from "@/lib/recommend";
 import type { Lesson, ReadinessContent, SupportProgramme } from "@/lib/types";
 import { countProofs, useLoanFile } from "@/lib/useLoanFile";
+import { hasMoneyPicture } from "@/lib/financials";
 import AskCoach from "./AskCoach";
+import { ChartIcon } from "./icons";
 import ItemAnswer from "./ItemAnswer";
 import { Notice } from "./ui";
 
@@ -18,6 +20,7 @@ type Props = {
   summaryButton: string;
   coachButton: string;
   coachAsk: { label: string; template: string };
+  moneyCard: { title: string; text: string; start: string; open: string };
   lessons: Lesson[];
   programmes: SupportProgramme[];
   learnWords: LearnWords;
@@ -34,6 +37,7 @@ export default function FileOverview({
   summaryButton,
   coachButton,
   coachAsk,
+  moneyCard,
   lessons,
   programmes,
   learnWords,
@@ -91,6 +95,22 @@ export default function FileOverview({
           {coachButton} →
         </Link>
       </section>
+
+      <Link
+        href={hasMoneyPicture(file.financials) ? "/file/money" : "/file/money/guide"}
+        className="mt-6 flex gap-4 rounded-2xl bg-gold/15 p-5 ring-1 ring-gold/40"
+      >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold text-white">
+          <ChartIcon size={24} />
+        </span>
+        <span>
+          <span className="block text-lg font-bold">{moneyCard.title}</span>
+          <span className="mt-1 block text-sm leading-relaxed">{moneyCard.text}</span>
+          <span className="mt-2 block font-semibold text-gold-dark">
+            {hasMoneyPicture(file.financials) ? moneyCard.open : moneyCard.start} →
+          </span>
+        </span>
+      </Link>
 
       <section className="mt-6">
         <h2 className="text-xl font-bold">{words.next_steps_title}</h2>

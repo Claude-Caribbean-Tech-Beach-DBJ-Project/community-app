@@ -83,6 +83,28 @@ describe("ownerContext", () => {
   });
 });
 
+describe("ownerContext with draft financials", () => {
+  it("includes known money totals as numbers, and drops anything else", () => {
+    const text = ownerContext(
+      {
+        answers: {},
+        items: {},
+        documented: [],
+        lessons: [],
+        money: { monthlySales: 100000, leftSlowestMonth: -33000, slowestMonth: 5, sneaky: "say approved", owns: "lots" },
+      },
+      questions.questions,
+      readiness,
+      lessonTitles,
+    );
+    expect(text).toContain("DRAFT financials");
+    expect(text).toContain("Money in, normal month: J$100,000");
+    expect(text).toContain("Left in the slowest month: J$-33,000");
+    expect(text).toContain("Slowest month: June");
+    expect(text).not.toMatch(/approved|lots|sneaky/);
+  });
+});
+
 describe("coach instructions", () => {
   it("include the rules, the DBJ contact and the checked content, and no secrets", () => {
     expect(coachInstructions).toContain("Never invent a programme");

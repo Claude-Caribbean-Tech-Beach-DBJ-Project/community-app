@@ -14,6 +14,7 @@ import {
   saveFile,
   type Proof,
 } from "./storage";
+import { emptyFinancials, type Financials } from "./financials";
 import type { ItemChoice, LoanReadyFile } from "./types";
 
 type Snapshot = {
@@ -62,6 +63,10 @@ const actions = {
   },
   setItem(itemId: string, choice: ItemChoice) {
     updateFile((f) => ({ ...f, items: { ...f.items, [itemId]: choice } }));
+  },
+  /** Change the draft financials (starting from empty if there are none yet). */
+  updateFinancials(change: (f: Financials) => Financials) {
+    updateFile((f) => ({ ...f, financials: change(f.financials ?? emptyFinancials()) }));
   },
   markLessonDone(lessonId: string) {
     updateFile((f) => ({ ...f, lessons: [...new Set([...(f.lessons ?? []), lessonId])] }));

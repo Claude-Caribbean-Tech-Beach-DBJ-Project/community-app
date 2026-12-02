@@ -1,0 +1,169 @@
+# DRAFT. "My money": guided draft financials. Ryan and DBJ to review the wording.
+# The owner types every number; the app only adds them up. Nothing here is a fact about a programme,
+# so no sources are needed. Amounts are Jamaican dollars.
+# Line ids are used by the app; change the labels freely, not the ids.
+# varies: true = this cost goes up and down with sales (stock, materials). Other costs stay the same each month.
+
+title: "My money (draft financials)"
+short_title: "My money"
+draft_label: "DRAFT: prepared by the business owner. Not checked by an accountant or lender."
+card_text: "Many lenders ask for financial statements. Answer a few questions and the app builds a simple draft, so a loan officer can see how your business makes money."
+card_start: "Make my draft financials"
+card_continue: "See my draft financials"
+card_edit: "Change my numbers"
+not_given: "not given"
+currency: "J$"
+amount_placeholder: "0"
+
+steps:
+  intro:
+    title: "Let's sketch your business in numbers"
+    body:
+      - "Lenders want to see money coming in, money going out, and what's left. You don't need an accountant for a first draft."
+      - "Use a normal month. Rough numbers are fine; your records will help. If you don't know one, leave it blank."
+      - "Everything stays on this phone. It's marked as a draft, so the lender knows it hasn't been checked."
+    button: "Let's start"
+  sales:
+    title: "Money in: a normal month"
+    help: "About how much comes in from each, in a normal month? Leave blank if it doesn't apply."
+  costs:
+    title: "Money out: a normal month"
+    help: "About how much do you spend on each, in a normal month? Leave blank if it doesn't apply."
+  you:
+    title: "You and any loans"
+    help: "Lenders want to see that the business can pay you and any loans you already have."
+    owner_pay: "What you take out to live on, each month"
+    loan_payments: "Payments on loans you already have, each month"
+  seasons:
+    title: "Slow and busy months"
+    help: "Tap each month to mark it slow or busy. Tap again to change it. Leave it as normal if it's an ordinary month."
+    normal: "Normal"
+    slow: "Slow"
+    busy: "Busy"
+    slow_amount: "About how much comes in during a slow month?"
+    busy_amount: "About how much comes in during a busy month?"
+    same_hint: "Leave blank to use your normal month."
+  cash:
+    title: "Money the business has now"
+    help: "Cash on hand plus what's in the business account today."
+    label: "Cash and bank today"
+  owns:
+    title: "What the business owns"
+    help: "A rough value for each. This also helps with collateral."
+  owes:
+    title: "What the business owes"
+    help: "How much is still owed on each, in total (not the monthly payment)."
+
+months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+# Money in, by kind of business (question "sector" in questions.yaml). "default" is used for anything not listed.
+sales_lines:
+  default:
+    - { id: sales, label: "Sales" }
+    - { id: other_income, label: "Other business income" }
+  agriculture:
+    - { id: crops, label: "Crop sales" }
+    - { id: livestock, label: "Livestock, eggs, milk or fish" }
+    - { id: other_income, label: "Other farm income" }
+  agro_processing:
+    - { id: products, label: "Products sold" }
+    - { id: other_income, label: "Other business income" }
+  manufacturing:
+    - { id: products, label: "Products sold" }
+    - { id: orders, label: "Custom orders" }
+  health:
+    - { id: services, label: "Services" }
+    - { id: products, label: "Products sold" }
+  creative:
+    - { id: gigs, label: "Gigs, shows or commissions" }
+    - { id: products, label: "Products or merchandise sold" }
+  tourism:
+    - { id: rooms, label: "Rooms, tours or meals" }
+    - { id: other_income, label: "Other business income" }
+  distribution:
+    - { id: goods, label: "Goods sold" }
+    - { id: other_income, label: "Other business income" }
+  services:
+    - { id: services, label: "Services" }
+    - { id: products, label: "Products sold" }
+
+# The cost that rises and falls with sales, by kind of business.
+variable_cost:
+  default: "Stock, materials or supplies"
+  agriculture: "Seed, feed, fertiliser and chemicals"
+  agro_processing: "Raw materials and packaging"
+  manufacturing: "Raw materials and packaging"
+  distribution: "Stock you buy to sell"
+  tourism: "Food, drinks and guest supplies"
+  creative: "Materials and production costs"
+  health: "Supplies and products"
+  services: "Supplies and products"
+
+# Costs every business may have (each optional).
+cost_lines:
+  - { id: rent, label: "Rent or land lease" }
+  - { id: wages, label: "Wages for workers" }
+  - { id: transport, label: "Transport and fuel" }
+  - { id: utilities, label: "Electricity and water" }
+  - { id: phone, label: "Phone and internet" }
+  - { id: repairs, label: "Repairs and maintenance" }
+  - { id: advertising, label: "Advertising" }
+  - { id: fees, label: "Bank fees, licences and insurance" }
+  - { id: other_costs, label: "Something else" }
+
+owns_lines:
+  - { id: equipment, label: "Equipment or machinery" }
+  - { id: vehicle, label: "Vehicle" }
+  - { id: stock, label: "Stock or inventory" }
+  - { id: receivables, label: "Money customers owe you" }
+  - { id: crops_livestock, label: "Crops or livestock" }
+  - { id: property, label: "Land or a building" }
+  - { id: savings, label: "Savings or investments (not counted above)" }
+
+owes_lines:
+  - { id: loans, label: "Loans still owed" }
+  - { id: suppliers, label: "Money owed to suppliers" }
+  - { id: other_owed, label: "Anything else owed" }
+
+results:
+  pl_title: "A normal month: money in and out"
+  money_in: "Money in"
+  money_out: "Money out"
+  costs_total: "Business costs"
+  before_you: "Left after business costs"
+  owner_pay: "You take out"
+  loan_payments: "Existing loan payments"
+  left: "Left each month"
+  left_negative: "This is below zero: more goes out than comes in. That's important to know before borrowing."
+  cash_title: "The next 12 months"
+  cash_note: "Built from your normal, slow and busy months. Stock and materials costs go up and down with sales; other costs stay the same."
+  col_month: "Month"
+  col_in: "In"
+  col_out: "Out"
+  col_left: "Left"
+  col_balance: "Bank"
+  balance_start: "Starting with {amount} today."
+  lowest: "Lowest point: {amount} in {month}."
+  lowest_today: "Lowest point: {amount}, today. It only goes up from here if these numbers hold."
+  owns_title: "What the business owns and owes"
+  owns_total: "Owns"
+  owes_total: "Owes"
+  difference: "Owns minus owes"
+  payment_title: "Could the business carry a loan payment?"
+  payment_help: "Type a monthly payment, from a lender's quote or the example below. The app shows what would be left. Only the lender decides on a loan."
+  payment_label: "Monthly loan payment"
+  after_normal: "Left in a normal month after this payment: {amount}"
+  after_slowest: "Left in your slowest month ({month}) after this payment: {amount}"
+  lowest_with_payment: "Lowest bank balance (today or over the next 12 months) with this payment: {amount}"
+  calc_title: "Example payment calculator"
+  calc_note: "An example only, not an offer. Real loans have their own rates, fees and terms: ask the lender."
+  calc_amount: "Loan amount"
+  calc_rate: "Interest rate (% a year)"
+  calc_years: "Years to repay"
+  calc_result: "Example monthly payment: about {amount}"
+  calc_use: "Use this payment"
+  mark_statements: "You've made a draft cash flow. Mark \"Financial statements, management accounts or a cash-flow projection\" as \"Have it, no proof yet\" in your file?"
+  mark_statements_button: "Yes, mark it"
+  marked_statements: "Marked as Self-reported in your file."
+  summary_title: "Draft financials (unverified)"
+  coach_question: "Look at my draft financials. What would a lender notice first, and what should I improve?"

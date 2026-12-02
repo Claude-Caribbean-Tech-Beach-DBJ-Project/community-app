@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
-import type { LessonsContent, QuestionsContent, ReadinessContent, SupportContent } from "./types";
+import type { FinancialsContent, LessonsContent, QuestionsContent, ReadinessContent, SupportContent } from "./types";
 
 function loadYaml<T>(file: string): T {
   const full = path.join(process.cwd(), "content", file);
@@ -166,6 +166,7 @@ export const readiness = loadYaml<ReadinessContent>("readiness.yaml");
 export const parishes = loadYaml<{ parishes: string[] }>("lenders.yaml").parishes;
 export const lessons = loadYaml<LessonsContent>("lessons.yaml");
 export const support = loadYaml<SupportContent>("support.yaml");
+export const financialsContent = loadYaml<FinancialsContent>("financials.yaml");
 
 /** Lesson id → title (for the lender summary). */
 export const lessonTitles: Record<string, string> = Object.fromEntries(

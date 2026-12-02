@@ -11,11 +11,12 @@ Name, TRN, phone, email, home address, bank account numbers, ID numbers. The che
 - Answers, checklist status, photos added as proof, and the lender summary are stored **in the browser on the phone** (IndexedDB). Nothing goes to our server.
 - "Start over" deletes everything. The app says plainly that clearing the browser or changing phones loses the file, and suggests saving the summary as a PDF.
 - Photos never leave the phone unless the person shares the summary themselves, or taps "Read this for me" (below).
+- **My money (draft financials):** the numbers the owner types (sales, costs, what the business owns and owes) are stored on the phone with the rest of the file, and appear on page 2 of the lender summary only when they print or share it. Every view is marked DRAFT, not verified.
 - No photos at all for ID, TRN or tax letters (`photo_proof: false` in `readiness.yaml`). Those items can only be ticked "Have it" (Self-reported), with a note to bring the original to the lender. So the phone never holds pictures of ID cards or TRN documents because of this app.
 
 ## The AI coach (live)
 
-- Only when the person sends a question. The server sends Claude: the rules and checked content, the person's answers and checklist as ids (turned into the app's own words on the server), which items have proof (ids only, never the photos), lessons done, and the chat with phone numbers, emails and TRN-like numbers removed.
+- Only when the person sends a question. The server sends Claude: the rules and checked content, the person's answers and checklist as ids (turned into the app's own words on the server), which items have proof (ids only, never the photos), lessons done, rounded totals from their draft financials (numbers only, e.g. monthly sales, what's left in the slowest month), and the chat with phone numbers, emails and TRN-like numbers removed.
 - Nothing is saved: the chat lives in the page's memory and is gone when they leave. The server keeps no chat log; errors are logged without the conversation.
 - A per-device hourly limit uses the request's IP address in the server's memory only, for that hour. It is never stored or logged.
 

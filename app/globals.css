@@ -5,6 +5,10 @@
   --foreground: #1c1f1d;
   --brand: #0f5132;
   --muted: #5b625e;
+  --gold: #e0a106;
+  --gold-dark: #7a4f00;
+  --coral: #e4694a;
+  --coral-dark: #a33a20;
 }
 
 @theme inline {
@@ -12,6 +16,10 @@
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
   --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-coral: var(--coral);
+  --color-coral-dark: var(--coral-dark);
 }
 
 body {
@@ -74,9 +82,16 @@ body {
   .summary-business {
     grid-template-columns: auto 1fr auto 1fr;
   }
-  .photo-page {
+  .photo-page,
+  .money-page {
     break-before: page;
     margin-top: 0;
+  }
+  .money-page {
+    box-shadow: none !important;
+    border-radius: 0;
+    padding: 0;
+    font-size: 9.5pt;
   }
   .photo-page img {
     max-height: 230mm;
