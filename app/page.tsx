@@ -1,4 +1,5 @@
 import HomeStart from "@/components/HomeStart";
+import Link from "next/link";
 import { Disclaimer, ScreenShell } from "@/components/ui";
 import { site } from "@/lib/content";
 
@@ -16,7 +17,16 @@ export default function Home() {
         <p className="mt-2 text-center text-sm text-muted">{site.home.time}</p>
       </div>
 
-      <p className="mt-8 text-sm leading-relaxed text-muted">{site.privacy}</p>
+      <nav className="mt-6 flex flex-col gap-2">
+        <Link href="/learn" className="min-h-11 font-semibold text-brand underline underline-offset-4">
+          {site.learn.home_link} →
+        </Link>
+        <Link href="/help" className="min-h-11 font-semibold text-brand underline underline-offset-4">
+          {site.help.home_link} →
+        </Link>
+      </nav>
+
+      <p className="mt-6 text-sm leading-relaxed text-muted">{site.privacy}</p>
 
       <Disclaimer text={site.disclaimer} />
     </ScreenShell>

@@ -63,6 +63,9 @@ const actions = {
   setItem(itemId: string, choice: ItemChoice) {
     updateFile((f) => ({ ...f, items: { ...f.items, [itemId]: choice } }));
   },
+  markLessonDone(lessonId: string) {
+    updateFile((f) => ({ ...f, lessons: [...new Set([...(f.lessons ?? []), lessonId])] }));
+  },
   async addProof(itemId: string, picked: File) {
     const proof = await storeProof(itemId, picked);
     set({ proofs: [...snapshot.proofs, proof] });

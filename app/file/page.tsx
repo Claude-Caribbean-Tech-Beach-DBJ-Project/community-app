@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import FileOverview from "@/components/FileOverview";
 import { Disclaimer, ScreenShell } from "@/components/ui";
-import { readiness, site } from "@/lib/content";
+import { lessons, readiness, site, support } from "@/lib/content";
 
 export const metadata: Metadata = { title: `${site.file.title} · ${site.name}` };
 
@@ -12,6 +12,9 @@ export default function FilePage() {
       <p className="mt-2 leading-relaxed text-muted">{readiness.intro}</p>
       <FileOverview readiness={readiness} words={site.file} ui={site.ui} howItWorks={site.how_it_works}
         summaryButton={site.summary.open_button}
+        lessons={lessons.lessons}
+        programmes={support.programmes}
+        learnWords={site.learn}
       />
       <div className="mt-10">
         <Disclaimer text={site.disclaimer} />

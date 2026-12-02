@@ -1,9 +1,10 @@
 "use client";
 // "My loan-ready file": progress, next steps, every item, and what happens at the lender.
 import Link from "next/link";
-import type { FileWords, SiteContent, UiWords } from "@/lib/content";
+import type { FileWords, LearnWords, SiteContent, UiWords } from "@/lib/content";
 import { fill, firstUnanswered, nextSteps, progress, visibleGroups } from "@/lib/readiness";
-import type { ReadinessContent } from "@/lib/types";
+import { helpForItem } from "@/lib/recommend";
+import type { Lesson, ReadinessContent, SupportProgramme } from "@/lib/types";
 import { countProofs, useLoanFile } from "@/lib/useLoanFile";
 import ItemAnswer from "./ItemAnswer";
 import { Notice } from "./ui";
@@ -14,12 +15,24 @@ type Props = {
   ui: UiWords;
   howItWorks: SiteContent["how_it_works"];
   summaryButton: string;
+  lessons: Lesson[];
+  programmes: SupportProgramme[];
+  learnWords: LearnWords;
 };
 
 const linkButton =
   "flex min-h-12 w-full items-center justify-center rounded-xl bg-brand px-6 text-lg font-semibold text-white";
 
-export default function FileOverview({ readiness, words, ui, howItWorks, summaryButton }: Props) {
+export default function FileOverview({
+  readiness,
+  words,
+  ui,
+  howItWorks,
+  summaryButton,
+  lessons,
+  programmes,
+  learnWords,
+}: Props) {
   const loan = useLoanFile();
   const { file, proofs } = loan;
 
@@ -85,6 +98,7 @@ export default function FileOverview({ readiness, words, ui, howItWorks, summary
                   </a>
                   <br />
                   {step.kind === "get" ? step.item.next : words.add_proof_step}
+                  <StepHelp item={step.item} lessons={lessons} programmes={programmes} words={learnWords} />
                 </span>
               </li>
             ))}
@@ -146,5 +160,35 @@ export default function FileOverview({ readiness, words, ui, howItWorks, summary
         </button>
       </section>
     </>
+  );
+}
+
+/** "Learn how" and "Who can help" links under a next step. */
+function StepHelp({
+  item,
+  lessons,
+  programmes,
+  words,
+}: {
+  item: Parameters<typeof helpForItem>[0];
+  lessons: Lesson[];
+  programmes: SupportProgramme[];
+  words: LearnWords;
+}) {
+  const { lesson, support } = helpForItem(item, lessons, programmes);
+  if (!lesson && !support) return null;
+  return (
+    <span className="mt-2 flex flex-col gap-1 text-sm">
+      {lesson && (
+        <Link href={`/learn/${lesson.id}`} className="font-semibold text-brand underline underline-offset-4">
+          {fill(words.learn_how, { n: lesson.minutes })}
+        </Link>
+      )}
+      {support && (
+        <Link href={`/help#help-${support.id}`} className="text-brand underline underline-offset-4">
+          {fill(words.who_can_help, { name: support.name })}
+        </Link>
+      )}
+    </span>
   );
 }

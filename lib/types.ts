@@ -30,6 +30,7 @@ export type ChecklistItem = {
   /** false = never offer a photo (ID, TRN, tax letters). */
   photo_proof?: boolean;
   show_if?: Conditions;
+  topics?: string[];
   source?: string;
 };
 
@@ -68,3 +69,33 @@ export type LoanReadyFile = {
 };
 
 export type ItemStatus = "documented" | "self_reported" | "not_yet" | "unanswered";
+
+export type Lesson = {
+  id: string;
+  title: string;
+  minutes: number;
+  topics: string[];
+  items: string[];
+  body: string[];
+  key_points: string[];
+  check: { question: string; choices: Choice[]; answer: string; explain: string };
+  watch?: string;
+  sources: string[];
+};
+
+export type LessonsContent = { lessons: Lesson[] };
+
+export type SupportProgramme = {
+  id: string;
+  name: string;
+  helps_with: string;
+  topics: string[];
+  cost: string;
+  website: string;
+  phone?: string;
+  parishes: "all" | "unknown" | string[];
+  source: string;
+  check?: string;
+};
+
+export type SupportContent = { topics: Record<string, string>; programmes: SupportProgramme[] };

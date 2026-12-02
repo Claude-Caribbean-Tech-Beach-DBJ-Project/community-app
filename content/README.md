@@ -10,6 +10,8 @@ Everything people read, and every fact the app shows, lives here. Edit these fil
 | `lenders.yaml` | Partner lenders by parish, with sources |
 | `readiness.yaml` | The loan-ready checklist (Documented / Self-reported / Not yet) and next steps |
 | `collateral.yaml` | Collateral help: DBJ's guarantee and things owners could offer |
+| `lessons.yaml` | Short lessons (about 2 minutes each) with a quick check question and sources |
+| `support.yaml` | Local help: real Jamaican programmes and offices, by topic, with sources |
 | `guide-rules.md` | How the AI helper behaves, in plain English |
 
 ## Rules for facts

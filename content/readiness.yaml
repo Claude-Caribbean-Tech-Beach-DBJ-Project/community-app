@@ -3,6 +3,7 @@
 # ai_readable: false = never offer "Read this for me" on this item's photos.
 # photo_proof: false = never offer a photo for this item (ID, TRN, tax letters hold personal numbers).
 #   Those items only offer "Have it" (stays Self-reported) or "Not yet", and show no_photo_note.
+# topics: links the item to short lessons (lessons.yaml) and local help (support.yaml).
 # show_if: only show the item when the person's answers match (same format as programmes' fits).
 intro: "Lenders ask for the same few things. Mark what you have, and add a photo as proof where you can. Your file stays on this phone."
 answers:
@@ -21,23 +22,27 @@ groups:
     title: "Your business"
     items:
       - id: registered
+        topics: [registration]
         label: "Business registered (business name or company)"
         why: "Shows the business is real and yours. Most lenders need it."
         next: "Register with the Companies Office of Jamaica (COJ)."
         ai_readable: false
       - id: trn
+        topics: [tax, registration]
         label: "Taxpayer Registration Number (TRN) for you and the business"
         why: "Lenders need it to identify you and check your credit."
         next: "Get one from Tax Administration Jamaica (TAJ)."
         ai_readable: false
         photo_proof: false
       - id: tax_compliance
+        topics: [tax]
         label: "Tax compliance letter (TCC) or up-to-date taxes"
         why: "Many DBJ-funded loans ask for it."
         next: "Ask TAJ what's outstanding and how to get compliant."
         ai_readable: false
         photo_proof: false
       - id: rada
+        topics: [farming, registration]
         label: "Registered with RADA (or the ministry for your farm or fishing business)"
         why: "DBJ asks farmers to be registered before a DBJ-funded loan."
         next: "Register with your parish RADA office."
@@ -46,6 +51,7 @@ groups:
           sector: [agriculture]
         source: "https://dbankjm.com/how-to-apply/"
       - id: licences
+        topics: [] # no confirmed local help for licences yet
         label: "Any licences or permits your type of business needs"
         why: "Lenders ask for regulatory approvals where they apply to your business."
         next: "Ask the lender, or the agency that regulates your trade, which ones apply to you."
@@ -56,16 +62,19 @@ groups:
     title: "Your money records"
     items:
       - id: business_account
+        topics: [money_basics, records]
         label: "A bank account used only for the business"
         why: "Money passing through it builds a record lenders trust."
         next: "Open one and put all business income through it, every time."
         ai_readable: true
       - id: records
+        topics: [records]
         label: "Sales and expense records for the last 6–12 months (notebook, receipt books or bank statements)"
         why: "Shows the business can repay. Missing records are the most common reason applications stall."
         next: "Start today: a notebook or your phone. The AI helper can turn photos of it into a table."
         ai_readable: true
       - id: statements
+        topics: [records, business_plan]
         label: "Financial statements, management accounts or a cash-flow projection"
         why: "Lenders use these as proof of income. Larger loans may need audited statements; some newer DBJ programmes ask for less."
         next: "Ask an accountant or a business development organisation for help."
@@ -75,22 +84,26 @@ groups:
     title: "Your plan"
     items:
       - id: plan
+        topics: [business_plan]
         label: "A one-page plan for the money: what it buys and how it's paid back"
         why: "Lenders want to see how the loan helps the business earn more."
         next: "Answer three questions in the app; the AI helper drafts it in your words."
         ai_readable: true
       - id: project_cost
+        topics: [business_plan, money_basics]
         label: "You know the full cost of what you need, and how much of it you can put in yourself"
         why: "DBJ-funded loans cover up to 90% for small and medium businesses. The lender will ask what you're bringing."
         next: "Add up the quotes, then decide what part you can pay from savings or the business."
         ai_readable: true
         source: "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
       - id: quotes
+        topics: [business_plan]
         label: "Quotes or invoices for what you'll buy"
         why: "Shows the amount you're asking for is real."
         next: "Get 1–2 written quotes from suppliers."
         ai_readable: true
       - id: collateral
+        topics: [collateral]
         label: "Something you could offer as security, or you know about DBJ's guarantee"
         why: "Lack of collateral stops many loans. DBJ's Credit Enhancement Fund can cover part of it."
         next: "See 'Collateral help' in My options."
@@ -100,12 +113,14 @@ groups:
     title: "You"
     items:
       - id: id
+        topics: []
         label: "Valid ID and proof of address"
         why: "Every lender needs these."
         next: "Driver's licence, passport or voter ID, and a recent bill."
         ai_readable: false
         photo_proof: false
       - id: credit
+        topics: [credit_report]
         label: "You know what's on your credit report"
         why: "Surprises here slow things down."
         next: "Request your report from a Jamaican credit bureau before you apply."

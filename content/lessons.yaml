@@ -1,0 +1,224 @@
+# DRAFT short lessons (about 2 minutes each). Written for this app, Dec 2, 2026. Ryan and DBJ to review.
+# Plain words, one idea at a time. Facts carry a source; worked examples say "Example".
+# topics: link lessons to checklist items and local help (see readiness.yaml and support.yaml).
+# items: the checklist items this lesson helps with.
+# check: one quick question. "answer" is the id of the right choice.
+
+lessons:
+  - id: records
+    title: "Keep simple records of money in and out"
+    minutes: 2
+    topics: [records]
+    items: [records, statements]
+    body:
+      - "Lenders want to see that your business brings in enough money to repay a loan. Your records are how you show it."
+      - "You don't need special software. A notebook or your phone is fine. Every day, write the date, what came in (sales) and what went out (stock, rent, transport, wages), with amounts."
+      - "Keep your receipt books and supplier bills together in one place. DBJ's own advice is to keep proper records, from receipt books to what you spend on materials."
+      - "After a few months, add up each month. That monthly total is what a lender will ask about first."
+    key_points:
+      - "Write down money in and money out every day."
+      - "Keep receipts and bills together."
+      - "Add up each month: that's your story for the lender."
+    check:
+      question: "A customer pays you J$4,000 in cash. What should you do?"
+      choices:
+        - { id: a, label: "Nothing, it's cash" }
+        - { id: b, label: "Write it down with the date, and put it through the business account" }
+        - { id: c, label: "Only write it down if it's a big sale" }
+      answer: b
+      explain: "Every sale counts. Cash you don't record is income the lender can't see."
+    sources:
+      - "https://dbankjm.com/how-to-apply/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: separate_money
+    title: "Keep business money separate from personal money"
+    minutes: 2
+    topics: [money_basics, records]
+    items: [business_account]
+    body:
+      - "When business and personal money are mixed, nobody can tell how the business is really doing, including you."
+      - "Open a bank or credit union account just for the business. Put all business income into it, every time, and pay business costs from it."
+      - "DBJ says money passing through a business account builds a 'financial footprint' that helps a lender confirm your sales."
+      - "Pay yourself a set amount from the business account, like a wage, instead of dipping in when you need money."
+    key_points:
+      - "One account just for the business."
+      - "All business income goes in, every time."
+      - "Pay yourself a set amount."
+    check:
+      question: "Why does a business account help with a loan?"
+      choices:
+        - { id: a, label: "It shows the lender your sales over time" }
+        - { id: b, label: "It means you'll be approved" }
+        - { id: c, label: "Lenders only lend to their own customers" }
+      answer: a
+      explain: "It's proof of your sales. It doesn't guarantee a loan, but it makes your story easy to check."
+    sources:
+      - "https://dbankjm.com/how-to-apply/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: loan_cost
+    title: "What a loan really costs"
+    minutes: 3
+    topics: [money_basics, borrowing]
+    items: [project_cost, plan]
+    body:
+      - "The interest rate is only part of the cost. Ask for the total you will repay, including all fees."
+      - "Example (not a real offer): borrow J$1,000,000 at 10% a year. Over 5 years, the monthly payment is about J$21,250 and you repay about J$1,275,000 in total. Over 3 years, it's about J$32,270 a month, but the total is lower: about J$1,162,000."
+      - "Longer loans mean smaller monthly payments but more interest overall. Pick a monthly payment your sales can carry in a slow month, not just a good one."
+      - "Watch for fees. For example, DBJ's page lists a 1% commitment fee plus GCT on DBJ-funded loans through partner lenders."
+    key_points:
+      - "Ask for the total repaid, with all fees."
+      - "Longer term: smaller payments, more interest."
+      - "Make sure a slow month can still cover the payment."
+    check:
+      question: "Two offers have the same rate. One is 3 years, one is 5 years. Which costs more in total?"
+      choices:
+        - { id: a, label: "The 3-year loan" }
+        - { id: b, label: "The 5-year loan" }
+        - { id: c, label: "They cost the same" }
+      answer: b
+      explain: "You pay interest for longer, so the total is higher, even though each payment is smaller."
+    sources:
+      - "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: credit_report
+    title: "Your credit report: check it before you apply"
+    minutes: 2
+    topics: [credit_report]
+    items: [credit]
+    body:
+      - "A credit report lists your loans, credit cards and bills, and whether you paid on time. Lenders check it."
+      - "In Jamaica you can get a free copy once a year from each credit bureau: EveryData (online) and CRIF (with a request form, your TRN, photo ID and proof of address)."
+      - "Read it carefully. If something is wrong, ask the bureau to fix it. The Bank of Jamaica oversees the bureaus and takes complaints."
+    key_points:
+      - "Free once a year from each bureau."
+      - "Check it before you visit a lender."
+      - "Ask the bureau to fix mistakes."
+    check:
+      question: "When is the best time to check your credit report?"
+      choices:
+        - { id: a, label: "After the lender says no" }
+        - { id: b, label: "Before you apply, so there are no surprises" }
+        - { id: c, label: "Never, it costs too much" }
+      answer: b
+      explain: "Checking first gives you time to fix mistakes. It's free once a year."
+    sources:
+      - "https://jm.everydata.com/consumer-credit-report"
+      - "https://www.crifcaribbean.com/consumers/jamaica-consumers/"
+      - "https://boj.org.jm/core-functions/financial-system/credit-reporting/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: collateral
+    title: "Collateral, and help when you're short"
+    minutes: 2
+    topics: [collateral, borrowing]
+    items: [collateral]
+    body:
+      - "Collateral is something the lender can claim if a loan isn't repaid. Not having enough stops many loans."
+      - "It doesn't have to be land or a house. Lenders may accept a vehicle, equipment, stock, savings, money customers owe you, or a life insurance policy. Each lender decides what it accepts."
+      - "If you're still short, ask about DBJ's Credit Enhancement Fund. DBJ guarantees part of the loan to your lender, so the lender takes less risk. It's not money paid to you, and there may be a fee."
+      - "Make a list of what the business owns and roughly what it's worth. Take it with you."
+    key_points:
+      - "Collateral can be more than land."
+      - "DBJ's guarantee can cover part of the gap."
+      - "Bring a list of what you own."
+    check:
+      question: "What does DBJ's Credit Enhancement Fund do?"
+      choices:
+        - { id: a, label: "Gives you free money" }
+        - { id: b, label: "Guarantees part of your loan to the lender" }
+        - { id: c, label: "Replaces the need for any records" }
+      answer: b
+      explain: "It backs part of the loan for the lender. You still repay the loan, and the lender still decides."
+    sources:
+      - "https://jis.gov.jm/msmes-urged-to-tap-into-dbj-credit-enhancement-facility/"
+      - "https://dbankjm.com/how-to-apply/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: plan
+    title: "A one-page plan for the money"
+    minutes: 2
+    topics: [business_plan]
+    items: [plan, project_cost, quotes]
+    body:
+      - "Lenders want to see how the loan helps the business earn more. One page is enough to start."
+      - "Answer three questions: What will the money buy? What does it cost (with quotes)? How will the extra sales cover the payments?"
+      - "Be honest about your share. DBJ-funded loans cover up to 90% for small and medium businesses, so the lender will ask what you're putting in."
+      - "Use your own numbers from your records. Don't guess big sales you haven't seen yet."
+    key_points:
+      - "What it buys, what it costs, how it pays back."
+      - "Get 1–2 written quotes."
+      - "Know your own share."
+    check:
+      question: "Which plan is a lender more likely to trust?"
+      choices:
+        - { id: a, label: "\"I'll double my sales next year\"" }
+        - { id: b, label: "\"A second oven lets me fill 20 more orders a week; here are my last 6 months of sales\"" }
+      answer: b
+      explain: "Specific, and backed by your own records."
+    sources:
+      - "https://dbankjm.com/financing/loans-through-approved-financial-institutions-afis/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: tax
+    title: "Getting tax compliant"
+    minutes: 2
+    topics: [tax, registration]
+    items: [trn, tax_compliance, registered]
+    body:
+      - "Many DBJ-funded loans need a valid Tax Compliance Letter (TCC). It shows your taxes are up to date."
+      - "You need a TRN first. Tax Administration Jamaica (TAJ) issues it."
+      - "From December 1, 2026, TAJ takes TCC applications online only. If you owe something, ask TAJ what's outstanding and how to sort it out."
+      - "Start early. It can take time, and the lender will ask."
+    key_points:
+      - "TRN first, then the compliance letter."
+      - "TCC applications are now online."
+      - "Start early."
+    check:
+      question: "What does a Tax Compliance Letter show a lender?"
+      choices:
+        - { id: a, label: "That your taxes are up to date" }
+        - { id: b, label: "How much profit you made" }
+        - { id: c, label: "That you're approved for a loan" }
+      answer: a
+      explain: "It's proof you're tax compliant. Many DBJ-funded loans ask for it."
+    sources:
+      - "https://dbankjm.com/how-to-apply/"
+      - "https://www.jamaicatax.gov.jm"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: borrowing_safely
+    title: "Borrowing safely"
+    minutes: 2
+    topics: [borrowing, money_basics]
+    items: []
+    body:
+      - "Before you sign, get the terms in writing: the amount, the rate, every fee, the monthly payment, and what happens if you pay late."
+      - "Be careful of anyone who rushes you, asks for money before you're approved, or won't put things in writing."
+      - "Check that the lender is regulated. The Bank of Jamaica's 'Common Cents' videos explain how, and cover microfinance and high-cost lenders."
+      - "If you're struggling to repay, talk to your lender early. Don't take a new loan to pay an old one without understanding the total cost."
+    key_points:
+      - "Everything in writing."
+      - "No upfront payments before approval."
+      - "Talk to your lender early if you're struggling."
+    check:
+      question: "A lender asks for a 'processing payment' before they'll look at your application, and won't give a receipt. What should you do?"
+      choices:
+        - { id: a, label: "Pay it to speed things up" }
+        - { id: b, label: "Stop, and check the lender is regulated" }
+      answer: b
+      explain: "That's a warning sign. Ask for everything in writing and check who you're dealing with."
+    watch: "https://nfi.boj.org.jm/videos"
+    sources:
+      - "https://nfi.boj.org.jm/videos"
+    last_checked: 2026-12-02
+    status: draft

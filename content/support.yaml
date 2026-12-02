@@ -1,0 +1,171 @@
+# DRAFT local help directory. Researched Dec 2, 2026 from official pages and news. Confirm before real users.
+# topics: records, business_plan, registration, tax, credit_report, money_basics, marketing,
+#         export, farming, hurricane_recovery, collateral, borrowing
+# parishes: all = islandwide (or online). cost: as the source states it; "unknown" = not stated.
+# Only programmes we could confirm are listed. Left out on purpose: DBJ's Voucher for Technical
+# Assistance (ended 2022), Credit Information Services (leaving the market), SBAJ (no confirmed contact).
+
+topics:
+  records: "Records and bookkeeping"
+  business_plan: "Business plans"
+  registration: "Registering your business"
+  tax: "Tax and TRN"
+  credit_report: "Credit reports"
+  money_basics: "Money basics"
+  marketing: "Marketing and going digital"
+  export: "Exporting"
+  farming: "Farming"
+  hurricane_recovery: "Hurricane recovery"
+  collateral: "Collateral help"
+  borrowing: "Borrowing safely"
+
+programmes:
+  - id: jbdc
+    name: "Jamaica Business Development Corporation (JBDC)"
+    helps_with: "Government agency that gives small businesses advice, training, incubator space, help meeting product standards, and marketing support. Offices around the island."
+    topics: [business_plan, records, marketing, money_basics]
+    cost: "Not stated: ask"
+    website: "https://www.jbdc.net"
+    phone: "(876) 928-5161"
+    parishes: all
+    source: "https://jis.gov.jm/msmes-encouraged-to-utilise-jbdcs-suite-of-business-development-programmes-and-services/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: dbj_gemini
+    name: "DBJ GEMINI grant for expert help (through JBDC)"
+    helps_with: "Pays most of the cost of expert help with things like business plans and financial statements, through JBDC. For registered businesses trading at least a year."
+    topics: [business_plan, records]
+    cost: "Grant covers 80% of costs, up to J$800,000; you pay the rest"
+    website: "https://www.dbjgemini.com"
+    parishes: all
+    source: "https://www.miic.gov.jm/?p=5082"
+    last_checked: 2026-12-02
+    status: draft
+    check: "Started as a pilot (2023). Ask JBDC or DBJ if it's still open."
+
+  - id: jbdc_hurricane
+    name: "JBDC and MIIC: Hurricane Melissa business recovery support"
+    helps_with: "Helpdesk and damage assessments, then coaching, product and digital support, and planning for future disasters."
+    topics: [hurricane_recovery, business_plan, marketing]
+    cost: "Not stated: ask"
+    website: "https://www.jbdc.net"
+    phone: "(876) 619-8038 (MIIC)"
+    parishes: all
+    source: "https://www.miic.gov.jm/commerce-ministry-ramps-up-msme-recovery-support/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: heart_nsta
+    name: "HEART/NSTA Trust: entrepreneurship training"
+    helps_with: "National training agency with entrepreneurship training and advisory services, including business planning, costing and money management in some programmes."
+    topics: [business_plan, money_basics, marketing]
+    cost: "Not stated: ask"
+    website: "https://www.heart-nsta.org"
+    phone: "(876) 99-HEART"
+    parishes: unknown
+    source: "https://www.heart-nsta.org"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: jampro
+    name: "JAMPRO: export training and advice"
+    helps_with: "Training, mentoring and market connections for businesses starting or growing exports."
+    topics: [export, marketing]
+    cost: "Not stated: ask"
+    website: "https://dobusinessjamaica.com"
+    parishes: all
+    source: "https://jis.gov.jm/jampro-extends-export-max-iv-programme-to-december-2026/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: coj
+    name: "Companies Office of Jamaica: register your business"
+    helps_with: "Registers a business name (sole trader or partnership) or a company, online or in person. You'll need ID, your TRN and proof of address."
+    topics: [registration]
+    cost: "Fee: check the current amount on their site"
+    website: "https://www.orcjamaica.com"
+    parishes: all
+    source: "https://jamaicaobserver.com/2024/12/29/starting-business-jamaica-heres-road-map"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: taj
+    name: "Tax Administration Jamaica (TAJ): TRN and tax compliance"
+    helps_with: "Issues TRNs and Tax Compliance Letters. From December 1, 2026, compliance applications are online only."
+    topics: [tax, registration]
+    cost: "TRN: free (as reported). Ask TAJ about the compliance letter."
+    website: "https://www.jamaicatax.gov.jm"
+    phone: "1-888-TAX-HELP (1-888-829-4357)"
+    parishes: all
+    source: "https://www.jamaicatax.gov.jm"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: everydata
+    name: "EveryData Jamaica: your credit report"
+    helps_with: "Request your own credit report online to check what lenders see."
+    topics: [credit_report]
+    cost: "Free once a year (18+)"
+    website: "https://jm.everydata.com/consumer-credit-report"
+    parishes: all
+    source: "https://jm.everydata.com/consumer-credit-report"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: crif
+    name: "CRIF Information Bureau Jamaica: your credit report"
+    helps_with: "Request your own credit report with a form, your TRN, photo ID and proof of address."
+    topics: [credit_report]
+    cost: "Free once a year (18+)"
+    website: "https://www.crifcaribbean.com/consumers/jamaica-consumers/"
+    parishes: all
+    source: "https://www.crifcaribbean.com/consumers/jamaica-consumers/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: boj_credit
+    name: "Bank of Jamaica: credit report problems"
+    helps_with: "Oversees the credit bureaus and takes complaints if a mistake on your report isn't fixed."
+    topics: [credit_report, borrowing]
+    cost: "Free"
+    website: "https://boj.org.jm/core-functions/financial-system/credit-reporting/"
+    phone: "(876) 932-4116"
+    parishes: all
+    source: "https://boj.org.jm/core-functions/financial-system/credit-reporting/"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: boj_common_cents
+    name: "Bank of Jamaica: \"Common Cents\" videos"
+    helps_with: "Short free videos on small business loans and grants, secured loans, microfinance, and checking a lender is regulated."
+    topics: [money_basics, borrowing, collateral]
+    cost: "Free"
+    website: "https://nfi.boj.org.jm/videos"
+    parishes: all
+    source: "https://nfi.boj.org.jm/videos"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: rada
+    name: "RADA: farmer registration"
+    helps_with: "Registers farmers, which DBJ asks for before a DBJ-funded farm loan. Bring photo ID, your TRN and details of your farm."
+    topics: [farming, registration]
+    cost: "Not stated: ask"
+    website: "https://rada.gov.jm/farmer_register"
+    phone: "1-888-275-7232 (1-888-ASK-RADA)"
+    parishes: all
+    source: "https://www.rada.gov.jm/node/148"
+    last_checked: 2026-12-02
+    status: draft
+
+  - id: dbj_cef
+    name: "DBJ Credit Enhancement Fund (ask your lender)"
+    helps_with: "A partial guarantee from DBJ to your lender when you're short on collateral. You ask for it through your lender."
+    topics: [collateral]
+    cost: "A fee may apply: ask the lender"
+    website: "https://dbankjm.com/cef/"
+    parishes: all
+    source: "https://jis.gov.jm/msmes-urged-to-tap-into-dbj-credit-enhancement-facility/"
+    last_checked: 2026-12-02
+    status: draft

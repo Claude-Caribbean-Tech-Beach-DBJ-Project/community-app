@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
-import type { QuestionsContent, ReadinessContent } from "./types";
+import type { LessonsContent, QuestionsContent, ReadinessContent, SupportContent } from "./types";
 
 function loadYaml<T>(file: string): T {
   const full = path.join(process.cwd(), "content", file);
@@ -26,6 +26,43 @@ export type SiteContent = {
   ui: UiWords;
   file: FileWords;
   summary: SummaryWords;
+  learn: LearnWords;
+  help: HelpWords;
+};
+
+export type LearnWords = {
+  home_link: string;
+  title: string;
+  intro: string;
+  recommended: string;
+  all: string;
+  minutes: string;
+  done_badge: string;
+  key_points: string;
+  check_title: string;
+  right: string;
+  not_quite: string;
+  mark_done: string;
+  marked_done: string;
+  watch: string;
+  sources: string;
+  back: string;
+  learn_how: string;
+  who_can_help: string;
+};
+
+export type HelpWords = {
+  title: string;
+  intro: string;
+  recommended: string;
+  all: string;
+  cost: string;
+  website: string;
+  phone: string;
+  source: string;
+  check_first: string;
+  filter_all: string;
+  home_link: string;
 };
 
 export type SummaryWords = {
@@ -98,3 +135,10 @@ export const site = loadYaml<SiteContent>("site.yaml");
 export const questions = loadYaml<QuestionsContent>("questions.yaml");
 export const readiness = loadYaml<ReadinessContent>("readiness.yaml");
 export const parishes = loadYaml<{ parishes: string[] }>("lenders.yaml").parishes;
+export const lessons = loadYaml<LessonsContent>("lessons.yaml");
+export const support = loadYaml<SupportContent>("support.yaml");
+
+/** Lesson id → title (for the lender summary). */
+export const lessonTitles: Record<string, string> = Object.fromEntries(
+  lessons.lessons.map((l) => [l.id, l.title]),
+);

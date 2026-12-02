@@ -92,6 +92,40 @@ summary:
   back: "Back to my file"
   empty: "Answer the first questions to make your summary."
 
+# Short lessons (lessons.yaml) and local help (support.yaml).
+learn:
+  home_link: "Learn the basics (2-minute lessons)"
+  title: "Learn the basics"
+  intro: "Short lessons on what lenders look for. About 2 minutes each, in plain words."
+  recommended: "Suggested for you"
+  all: "All lessons"
+  minutes: "{n} min"
+  done_badge: "Done"
+  key_points: "Remember"
+  check_title: "Quick check"
+  right: "That's right."
+  not_quite: "Not quite."
+  mark_done: "Mark as done"
+  marked_done: "Done. It will show on your lender summary."
+  watch: "Watch a short video from the Bank of Jamaica"
+  sources: "Sources"
+  back: "All lessons"
+  learn_how: "Learn how ({n} min)"
+  who_can_help: "Who can help: {name}"
+
+help:
+  title: "Local help"
+  intro: "Real places in Jamaica that can help you get ready. Check details with them before you go."
+  recommended: "Suggested for you"
+  all: "All local help"
+  cost: "Cost"
+  website: "Website"
+  phone: "Phone"
+  source: "Source"
+  check_first: "Check first"
+  filter_all: "All"
+  home_link: "Find local help"
+
 results:
   possible_fit: "Possible fit"
   not_a_decision: "This is a starting point, not an approval. The lender decides."
