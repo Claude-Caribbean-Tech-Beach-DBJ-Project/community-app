@@ -103,7 +103,7 @@ h2 {
 
 /* Printing / "Save as PDF": just the summary (and any photo pages), black on white. */
 @page {
-  margin: 12mm;
+  margin: 10mm;
 }
 
 @media print {

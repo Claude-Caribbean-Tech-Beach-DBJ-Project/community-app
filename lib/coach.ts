@@ -1,7 +1,8 @@
 // The AI coach's request rules: what may be sent to Claude, and how it's cleaned first.
 // Pure functions, tested in tests/coach.test.ts. No secrets or network here.
+import { buildOptions, type OptionWords } from "./options";
 import { visibleGroups } from "./readiness";
-import type { Question, ReadinessContent } from "./types";
+import type { ItemChoice, ProgrammesContent, Question, ReadinessContent } from "./types";
 
 export const COACH_LIMITS = {
   /** Questions per visit (the browser enforces it too). */
@@ -23,6 +24,8 @@ export type CoachProfile = {
   documented: string[];
   /** Lesson ids marked done. */
   lessons: string[];
+  /** The programme id they picked as "the one I'll ask about". */
+  option?: string;
   /** Draft financial totals (numbers only), if they've made them. See lib/financials.ts → coachTotals. */
   money?: Record<string, number>;
 };
@@ -142,5 +145,52 @@ export function ownerContext(
 
   const done = lessons.map((id) => (typeof id === "string" ? lessonTitles[id] : undefined)).filter(Boolean);
   lines.push("", `Short lessons done: ${done.length ? done.join("; ") : "none yet"}`);
+  return lines.join("\n");
+}
+
+/** The owner's answers, keeping only real question ids and real answer ids (a parish must look like a parish). */
+export function knownAnswers(profile: unknown, questions: Question[]): Record<string, string> {
+  const p = (profile && typeof profile === "object" ? profile : {}) as Partial<CoachProfile>;
+  const answers = (p.answers && typeof p.answers === "object" ? p.answers : {}) as Record<string, unknown>;
+  const known: Record<string, string> = {};
+  for (const q of questions) {
+    const a = answers[q.id];
+    if (typeof a !== "string") continue;
+    const ok = q.type === "parish" ? /^[A-Za-z. ]{4,20}$/.test(a) : !!q.choices?.some((c) => c.id === a);
+    if (ok) known[q.id] = a;
+  }
+  return known;
+}
+
+/**
+ * What "My options" shows this owner, worked out on the server from their (checked) answers,
+ * plus the option they picked. Only programme names from content can appear here.
+ */
+export function optionsContext(
+  profile: unknown,
+  questions: Question[],
+  readiness: ReadinessContent,
+  programmes: ProgrammesContent,
+  words: OptionWords,
+): string {
+  const p = (profile && typeof profile === "object" ? profile : {}) as Partial<CoachProfile>;
+  const rawItems = (p.items && typeof p.items === "object" ? p.items : {}) as Record<string, unknown>;
+  const items: Record<string, ItemChoice> = {};
+  for (const [id, v] of Object.entries(rawItems)) if (v === "have" || v === "not_yet") items[id] = v;
+
+  const answers = knownAnswers(profile, questions);
+  if (Object.keys(answers).length === 0) return "";
+  const checklist = readiness.groups.flatMap((g) => g.items);
+  const o = buildOptions({ answers, items }, programmes, checklist, questions, words);
+
+  const lines = ["", "What the app's \"My options\" page shows them (possible fits, not approvals):"];
+  if (o.getFormal.length) lines.push(`- First: get formal (${o.getFormal.map((i) => i.label).join("; ")})`);
+  for (const f of o.fits) lines.push(`- Possible fit: ${f.programme.name}`);
+  if (o.collateralHelp) lines.push(`- Collateral help: ${o.collateralHelp.name}`);
+  for (const g of o.grants) lines.push(`- Grant: ${g.programme.name}${g.programme.open ? "" : " (closed for now)"}`);
+
+  const all = [...programmes.programmes, ...(programmes.grants ?? [])];
+  const chosen = typeof p.option === "string" ? all.find((x) => x.id === p.option) : undefined;
+  if (chosen) lines.push(`The option they plan to ask the lender about: ${chosen.name}`);
   return lines.join("\n");
 }

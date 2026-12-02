@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LenderSummary from "@/components/LenderSummary";
 import { ScreenShell } from "@/components/ui";
-import { financialsContent, lessonTitles, questions, readiness, site } from "@/lib/content";
+import { financialsContent, lessonTitles, optionsWords, programmes, questions, readiness, site } from "@/lib/content";
 
 export const metadata: Metadata = { title: `${site.summary.title} · ${site.name}` };
 
@@ -15,6 +15,8 @@ export default function SummaryPage() {
         ui={site.ui}
         lessonTitles={lessonTitles}
         financials={financialsContent}
+        programmes={[...programmes.programmes, ...programmes.grants]}
+        optionWords={{ title: optionsWords.summary_title, terms: optionsWords.summary_terms, source: optionsWords.source }}
       />
     </ScreenShell>
   );

@@ -30,6 +30,7 @@ export default function Coach({ words, dbj }: Props) {
       items: file?.items ?? {},
       documented: [...new Set(proofs.map((p) => p.itemId))],
       lessons: file?.lessons ?? [],
+      option: file?.option,
       money:
         file?.financials && hasMoneyPicture(file.financials)
           ? coachTotals(file.financials, new Date().getMonth())

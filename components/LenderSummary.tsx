@@ -8,7 +8,7 @@ import { fill } from "@/lib/readiness";
 import type { Proof } from "@/lib/storage";
 import { buildSummary, summaryText } from "@/lib/summary";
 import { hasMoneyPicture } from "@/lib/financials";
-import type { FinancialsContent, Question, ReadinessContent } from "@/lib/types";
+import type { FinancialsContent, Programme, Question, ReadinessContent } from "@/lib/types";
 import { MoneyReport } from "./MoneyResults";
 import { useLoanFile } from "@/lib/useLoanFile";
 
@@ -20,6 +20,9 @@ type Props = {
   /** Lesson id → title, for "lessons I've completed". */
   lessonTitles: Record<string, string>;
   financials: FinancialsContent;
+  /** Every programme and grant, to show "the option I'm asking about". */
+  programmes: Programme[];
+  optionWords: { title: string; terms: string; source: string };
 };
 
 const statusStyle = {
@@ -29,7 +32,16 @@ const statusStyle = {
   unanswered: "text-muted",
 };
 
-export default function LenderSummary({ questions, readiness, words, ui, lessonTitles, financials }: Props) {
+export default function LenderSummary({
+  questions,
+  readiness,
+  words,
+  ui,
+  lessonTitles,
+  financials,
+  programmes,
+  optionWords,
+}: Props) {
   const { file, proofs } = useLoanFile();
   const [withPhotos, setWithPhotos] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -57,6 +69,9 @@ export default function LenderSummary({ questions, readiness, words, ui, lessonT
   const prepared = fill(words.prepared_on, { date });
   const counts = fill(words.checklist_counts, summary.progress);
   const lessons = (file.lessons ?? []).map((id) => lessonTitles[id]).filter(Boolean);
+  const chosen = programmes.find((x) => x.id === file.option);
+  // The chosen option's own questions come first, then the general ones (up to 5 in all).
+  const askQuestions = [...new Set([...(chosen?.ask_lender ?? []), ...words.ask_lender])].slice(0, chosen ? 4 : 5);
   const documentedIds = new Set(summary.rows.filter((r) => r.status === "documented").map((r) => r.id));
   const photoPages = proofs.filter((p) => p.type.startsWith("image/") && documentedIds.has(p.itemId));
   const labelFor = (itemId: string) => summary.rows.find((r) => r.id === itemId)?.label ?? "";
@@ -64,7 +79,13 @@ export default function LenderSummary({ questions, readiness, words, ui, lessonT
   async function share() {
     const text = summaryText(
       summary,
-      { title: words.title, subtitle: words.subtitle, prepared, counts, footer: words.footer },
+      {
+        title: words.title,
+        subtitle: chosen ? `${words.subtitle}\n${optionWords.title}: ${chosen.name}` : words.subtitle,
+        prepared,
+        counts,
+        footer: words.footer,
+      },
       lessons,
       words.lessons_title,
     );
@@ -149,6 +170,19 @@ export default function LenderSummary({ questions, readiness, words, ui, lessonT
           </dl>
         </section>
 
+        {chosen && (
+          <section className="mt-4 rounded-lg border border-black/20 p-3">
+            <h2 className="text-base font-bold">{optionWords.title}</h2>
+            <p className="text-sm font-semibold">{chosen.name}</p>
+            <p className="mt-0.5 text-xs">
+              <span className="font-semibold">{optionWords.terms}:</span> {chosen.terms.slice(0, 3).join(" · ")}
+            </p>
+            <p className="break-all text-xs text-muted">
+              {optionWords.source}: {chosen.source}
+            </p>
+          </section>
+        )}
+
         <section className="mt-4">
           <h2 className="text-base font-bold">{words.checklist_title}</h2>
           <p className="text-sm">{counts}</p>
@@ -185,18 +219,14 @@ export default function LenderSummary({ questions, readiness, words, ui, lessonT
         {lessons.length > 0 && (
           <section className="mt-4">
             <h2 className="text-base font-bold">{words.lessons_title}</h2>
-            <ul className="mt-1 list-disc pl-5 text-sm">
-              {lessons.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
+            <p className="mt-1 text-sm">{lessons.join(" · ")}</p>
           </section>
         )}
 
         <section className="mt-4">
           <h2 className="text-base font-bold">{words.ask_title}</h2>
           <ol className="mt-1 list-decimal pl-5 text-sm">
-            {words.ask_lender.map((q) => (
+            {askQuestions.map((q) => (
               <li key={q}>{q}</li>
             ))}
           </ol>

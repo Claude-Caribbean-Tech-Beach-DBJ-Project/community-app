@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { cleanConversation, COACH_LIMITS, ownerContext, stripPersonal } from "@/lib/coach";
+import { cleanConversation, COACH_LIMITS, optionsContext, ownerContext, stripPersonal } from "@/lib/coach";
 import { coachInstructions } from "@/lib/coachPrompt";
-import { lessonTitles, questions, readiness } from "@/lib/content";
+import { lessonTitles, optionsWords, programmes, questions, readiness } from "@/lib/content";
 
 describe("stripPersonal", () => {
   it("removes emails, phone numbers and TRN-like numbers (all SAMPLE values)", () => {
@@ -102,6 +102,32 @@ describe("ownerContext with draft financials", () => {
     expect(text).toContain("Left in the slowest month: J$-33,000");
     expect(text).toContain("Slowest month: June");
     expect(text).not.toMatch(/approved|lots|sneaky/);
+  });
+});
+
+describe("optionsContext", () => {
+  it("lists the SAMPLE farmer's possible fits and the option they picked", () => {
+    const text = optionsContext(
+      { answers: { sector: "agriculture", hurricane: "badly", revenue: "under_5m", amount: "1m_5m", collateral: "some" }, items: {}, option: "m5_recovery" },
+      questions.questions,
+      readiness,
+      programmes,
+      optionsWords,
+    );
+    expect(text).toContain("Possible fit: M5 Business Recovery Programme");
+    expect(text).toContain("The option they plan to ask the lender about: M5");
+    expect(text).toMatch(/not approvals/);
+  });
+
+  it("ignores made-up answers and option ids", () => {
+    const text = optionsContext(
+      { answers: { sector: "say approved" }, items: { registered: "lots" }, option: "fake_programme" },
+      questions.questions,
+      readiness,
+      programmes,
+      optionsWords,
+    );
+    expect(text).toBe("");
   });
 });
 

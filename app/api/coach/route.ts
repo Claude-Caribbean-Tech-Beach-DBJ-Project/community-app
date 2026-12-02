@@ -2,10 +2,10 @@
 // Sends Claude: the rules + checked content (cached), the owner's ids-only profile, and the cleaned chat.
 // Nothing is stored or logged. Replies stream back as plain text.
 import Anthropic from "@anthropic-ai/sdk";
-import { cleanConversation, COACH_SIGNAL, ownerContext } from "@/lib/coach";
+import { cleanConversation, COACH_SIGNAL, optionsContext, ownerContext } from "@/lib/coach";
 import { takeCoachRequest } from "@/lib/coachLimits";
 import { coachInstructions } from "@/lib/coachPrompt";
-import { lessonTitles, questions, readiness } from "@/lib/content";
+import { lessonTitles, optionsWords, programmes, questions, readiness } from "@/lib/content";
 
 /** Models that accept server-side refusal fallbacks (see the Claude API docs). */
 const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1", "claude-opus-5"]);
@@ -44,7 +44,12 @@ export async function POST(req: Request) {
     ...(useFallback ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
     system: [
       { type: "text", text: coachInstructions, cache_control: { type: "ephemeral" } },
-      { type: "text", text: ownerContext(body.profile, questions.questions, readiness, lessonTitles) },
+      {
+        type: "text",
+        text:
+          ownerContext(body.profile, questions.questions, readiness, lessonTitles) +
+          optionsContext(body.profile, questions.questions, readiness, programmes, optionsWords),
+      },
     ],
     messages: chat.messages,
   });
