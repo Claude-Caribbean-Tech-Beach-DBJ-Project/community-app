@@ -3,11 +3,13 @@
 // section and an encouraging line at the end of it. All wording comes from content/.
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { celebrate } from "@/lib/celebrate";
 import type { FileWords, UiWords } from "@/lib/content";
 import { fill, progress, visibleGroups } from "@/lib/readiness";
 import type { ChecklistGroup, ChecklistItem, ReadinessContent } from "@/lib/types";
 import { countProofs, useLoanFile } from "@/lib/useLoanFile";
 import AskCoach from "./AskCoach";
+import { CheckIcon, groupIcons } from "./icons";
 import ItemAnswer from "./ItemAnswer";
 import { Notice, ScreenShell } from "./ui";
 
@@ -46,8 +48,11 @@ export default function GuidedChecklist({ readiness, words, ui, coach }: Props) 
   const proofCounts = countProofs(proofs);
 
   const go = (to: number) => {
-    setMoved(Math.max(0, Math.min(to, screens.length - 1)));
+    const target = Math.max(0, Math.min(to, screens.length - 1));
+    setMoved(target);
     window.scrollTo(0, 0);
+    // Moving forward onto a "section done" screen earns a small celebration.
+    if (target > pos && screens[target]?.kind === "group_done") celebrate("section");
   };
   const next = () => go(pos + 1);
 
@@ -74,6 +79,14 @@ export default function GuidedChecklist({ readiness, words, ui, coach }: Props) 
     <ScreenShell>
       {!loan.canSave && <Notice>{ui.storage_unavailable}</Notice>}
       <p className="text-sm font-semibold uppercase tracking-wide text-brand">{words.title}</p>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
+        <div
+          className="h-full rounded-full bg-gold transition-all duration-500"
+          style={{ width: `${(pos / Math.max(1, screens.length - 1)) * 100}%` }}
+        />
+      </div>
+
+      <div key={pos} className="rise-in">
 
       {screen.kind === "start" && (
         <>
@@ -85,8 +98,16 @@ export default function GuidedChecklist({ readiness, words, ui, coach }: Props) 
       {screen.kind === "item" && (
         <>
           {screen.firstInGroup && (
-            <p className="mt-4 rounded-xl bg-white px-4 py-3 leading-relaxed">
-              {readiness.coach.groups[screen.group.id]?.intro}
+            <p className="card mt-4 flex items-start gap-3 px-4 py-3 leading-relaxed">
+              {(() => {
+                const Icon = groupIcons[screen.group.id];
+                return Icon ? (
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                    <Icon size={20} />
+                  </span>
+                ) : null;
+              })()}
+              <span>{readiness.coach.groups[screen.group.id]?.intro}</span>
             </p>
           )}
           <p className="mt-5 text-sm font-medium text-muted">
@@ -135,7 +156,10 @@ export default function GuidedChecklist({ readiness, words, ui, coach }: Props) 
 
       {screen.kind === "group_done" && (
         <>
-          <p className="mt-6 text-2xl font-bold leading-snug">
+          <span className="pop mt-8 flex h-16 w-16 items-center justify-center rounded-full bg-gold text-white">
+            <CheckIcon size={34} />
+          </span>
+          <p className="mt-5 text-2xl font-bold leading-snug">
             {readiness.coach.groups[screen.group.id]?.done}
           </p>
           <p className="mt-3 text-lg text-muted">
@@ -150,7 +174,10 @@ export default function GuidedChecklist({ readiness, words, ui, coach }: Props) 
 
       {screen.kind === "finish" && (
         <>
-          <p className="mt-6 text-2xl font-bold leading-snug">{readiness.coach.finish}</p>
+          <span className="pop mt-8 flex h-16 w-16 items-center justify-center rounded-full bg-gold text-white">
+            <CheckIcon size={34} />
+          </span>
+          <p className="mt-5 text-2xl font-bold leading-snug">{readiness.coach.finish}</p>
           <p className="mt-3 text-lg text-muted">
             {fill(words.progress, progress(groups.flatMap((g) => g.items), file, proofCounts))}
           </p>
@@ -165,6 +192,7 @@ export default function GuidedChecklist({ readiness, words, ui, coach }: Props) 
           </div>
         </>
       )}
+      </div>
     </ScreenShell>
   );
 }

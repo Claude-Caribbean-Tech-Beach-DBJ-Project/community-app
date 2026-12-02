@@ -2,6 +2,7 @@
 // "My money" walk-through: one step per screen. The owner types every number; blanks stay blank.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { celebrate } from "@/lib/celebrate";
 import type { UiWords } from "@/lib/content";
 import { emptyFinancials, VARIABLE_COST, type Financials, type MonthKind } from "@/lib/financials";
 import { fill } from "@/lib/readiness";
@@ -46,6 +47,7 @@ export default function MoneyGuide({ content, ui, coach }: Props) {
   const next = () => {
     if (isLast) {
       updateFinancials((x) => ({ ...x, done: true }));
+      celebrate("money");
       router.push("/file/money");
     } else go(index + 1);
   };

@@ -8,7 +8,8 @@ import type { Lesson, ReadinessContent, SupportProgramme } from "@/lib/types";
 import { countProofs, useLoanFile } from "@/lib/useLoanFile";
 import { hasMoneyPicture } from "@/lib/financials";
 import AskCoach from "./AskCoach";
-import { ChartIcon } from "./icons";
+import { ChartIcon, groupIcons } from "./icons";
+import ProgressRing from "./ProgressRing";
 import ItemAnswer from "./ItemAnswer";
 import { Notice } from "./ui";
 
@@ -76,12 +77,43 @@ export default function FileOverview({
     <>
       {!loan.canSave && <Notice>{ui.storage_unavailable}</Notice>}
 
-      <section className="mt-4 rounded-2xl bg-white p-5">
-        <p className="text-2xl font-bold">{fill(words.progress, p)}</p>
-        <div className="mt-3 h-3 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
-          <div className="h-full bg-brand" style={{ width: `${p.total ? (p.ready / p.total) * 100 : 0}%` }} />
+      <section className="card rise-in mt-4 p-5">
+        <div className="flex items-center gap-4">
+          <ProgressRing value={p.ready} total={p.total} documented={p.documented} />
+          <div>
+            <p className="text-xl font-extrabold leading-snug">{fill(words.progress, p)}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted">{words.progress_help}</p>
+          </div>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-muted">{words.progress_help}</p>
+
+        <ul className="mt-5 grid grid-cols-2 gap-2">
+          {groups.map((group) => {
+            const gp = progress(group.items, file, proofCounts);
+            const Icon = groupIcons[group.id];
+            const done = gp.total > 0 && gp.ready === gp.total;
+            return (
+              <li key={group.id}>
+                <a
+                  href={`#group-${group.id}`}
+                  className={`flex h-full flex-col gap-1 rounded-xl p-3 ${done ? "bg-brand text-white" : "bg-background"}`}
+                >
+                  <span className="flex items-center gap-2 text-sm font-bold">
+                    {Icon && <Icon size={18} />} {group.title}
+                  </span>
+                  <span className={`h-1.5 overflow-hidden rounded-full ${done ? "bg-white/30" : "bg-black/10"}`} aria-hidden="true">
+                    <span
+                      className={`block h-full rounded-full ${done ? "bg-gold" : "bg-brand"}`}
+                      style={{ width: `${gp.total ? (gp.ready / gp.total) * 100 : 0}%` }}
+                    />
+                  </span>
+                  <span className={`text-xs ${done ? "text-white/90" : "text-muted"}`}>
+                    {gp.ready}/{gp.total}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
         <Link
           href="/file/summary"
           className="mt-4 flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-brand px-6 text-lg font-semibold text-brand"
@@ -98,7 +130,7 @@ export default function FileOverview({
 
       <Link
         href={hasMoneyPicture(file.financials) ? "/file/money" : "/file/money/guide"}
-        className="mt-6 flex gap-4 rounded-2xl bg-gold/15 p-5 ring-1 ring-gold/40"
+        className="card mt-6 flex gap-4 border-l-8 border-gold p-5"
       >
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold text-white">
           <ChartIcon size={24} />
@@ -119,8 +151,8 @@ export default function FileOverview({
         ) : (
           <ol className="mt-3 flex flex-col gap-3">
             {steps.map((step, i) => (
-              <li key={step.item.id} className="flex gap-3 rounded-xl bg-white p-4">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
+              <li key={step.item.id} className="card flex gap-3 p-4">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-extrabold text-white">
                   {i + 1}
                 </span>
                 <span className="leading-relaxed">
@@ -142,11 +174,21 @@ export default function FileOverview({
       </section>
 
       {groups.map((group) => (
-        <section key={group.id} className="mt-10">
-          <h2 className="text-xl font-bold">{group.title}</h2>
+        <section key={group.id} id={`group-${group.id}`} className="mt-10 scroll-mt-4">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            {(() => {
+              const Icon = groupIcons[group.id];
+              return Icon ? (
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white">
+                  <Icon size={20} />
+                </span>
+              ) : null;
+            })()}
+            {group.title}
+          </h2>
           <ul className="mt-3 flex flex-col gap-4">
             {group.items.map((item) => (
-              <li key={item.id} id={`item-${item.id}`} className="scroll-mt-4 rounded-2xl bg-white/60 p-4 ring-1 ring-black/10">
+              <li key={item.id} id={`item-${item.id}`} className="card scroll-mt-4 p-4">
                 <h3 className="text-lg font-semibold leading-snug">{item.label}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{item.why}</p>
                 <div className="mt-3">

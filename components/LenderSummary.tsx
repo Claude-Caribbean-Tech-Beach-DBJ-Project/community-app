@@ -2,6 +2,7 @@
 // The one-page lender summary. "Save as PDF" uses the phone's own print-to-PDF, so nothing is uploaded.
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { celebrate } from "@/lib/celebrate";
 import type { SiteContent, UiWords } from "@/lib/content";
 import { fill } from "@/lib/readiness";
 import type { Proof } from "@/lib/storage";
@@ -32,6 +33,10 @@ export default function LenderSummary({ questions, readiness, words, ui, lessonT
   const { file, proofs } = useLoanFile();
   const [withPhotos, setWithPhotos] = useState(false);
   const [copied, setCopied] = useState(false);
+  const ready = !!file && Object.keys(file.answers).length > 0;
+  useEffect(() => {
+    if (ready) celebrate("summary", undefined, true);
+  }, [ready]);
 
   if (!file) return <p className="text-muted">{ui.loading}</p>;
 

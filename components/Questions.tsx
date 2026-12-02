@@ -47,10 +47,16 @@ export default function Questions({ questions, parishes, ui, doneHref }: Props) 
     <ScreenShell>
       {!canSave && <Notice>{ui.storage_unavailable}</Notice>}
 
-      <p className="text-sm font-medium text-muted">
+      <div className="h-2 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
+        <div
+          className="h-full rounded-full bg-gold transition-all duration-500"
+          style={{ width: `${((index + 1) / questions.length) * 100}%` }}
+        />
+      </div>
+      <p className="mt-3 text-sm font-medium text-muted">
         {fill(ui.question_count, { n: index + 1, total: questions.length })}
       </p>
-      <h1 className="mt-2 text-2xl font-bold leading-snug">{question.ask}</h1>
+      <h1 key={index} className="rise-in mt-2 text-2xl font-bold leading-snug">{question.ask}</h1>
       {question.help && <p className="mt-2 text-muted">{question.help}</p>}
 
       <div className="mt-6 flex flex-col gap-3">

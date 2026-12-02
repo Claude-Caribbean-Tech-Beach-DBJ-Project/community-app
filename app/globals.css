@@ -1,31 +1,104 @@
 @import "tailwindcss";
 
+/* The app's colours: deep green, sunny gold, warm coral on a cream background. Change them here only. */
 :root {
-  --background: #fbfaf6;
-  --foreground: #1c1f1d;
+  --background: #fbf6ec;
+  --foreground: #1b211e;
   --brand: #0f5132;
+  --brand-light: #1f7a4d;
   --muted: #5b625e;
   --gold: #e0a106;
   --gold-dark: #7a4f00;
   --coral: #e4694a;
   --coral-dark: #a33a20;
+  --card: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
   --color-muted: var(--muted);
   --color-gold: var(--gold);
   --color-gold-dark: var(--gold-dark);
   --color-coral: var(--coral);
   --color-coral-dark: var(--coral-dark);
+  --color-card: var(--card);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.01em;
+}
+
+/* A soft lift for cards. */
+.card {
+  background: var(--card);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgb(27 33 30 / 6%),
+    0 4px 14px rgb(27 33 30 / 6%);
+}
+
+/* Gentle motion. Everything here is switched off for people whose phone asks for less motion. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes burst {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0.4);
+    opacity: 0;
+  }
+}
+.rise-in {
+  animation: rise-in 0.35s ease-out both;
+}
+.pop {
+  animation: pop 0.45s ease-out both;
+}
+.burst-dot {
+  animation: burst 0.9s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .pop,
+  .burst-dot {
+    animation: none !important;
+  }
+  .burst-dot {
+    display: none;
+  }
 }
 
 /* Printing / "Save as PDF": just the summary (and any photo pages), black on white. */

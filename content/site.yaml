@@ -8,6 +8,13 @@ home:
   start_button: "Start my loan-ready file"
   time: "About 5 minutes to start. No sign-up. Your file stays on this phone."
   continue_button: "Continue my file" # shown instead when they've already started
+  badge: "Free · No sign-up · Stays on your phone"
+  features_title: "What you can do here"
+  features: # icon: file, money, learn, coach
+    - { href: "/file", icon: file, title: "My loan-ready file", text: "See what lenders ask for and what you have." }
+    - { href: "/file/money", icon: money, title: "My money", text: "Make a simple draft of your financials." }
+    - { href: "/learn", icon: learn, title: "Learn the basics", text: "2-minute lessons and local help." }
+    - { href: "/coach", icon: coach, title: "Ask the coach", text: "Plain answers about your next step." }
   coming_soon: "Coming soon. We're building this now." # no longer shown (Milestone 1 is live)
 
 disclaimer: >-
@@ -152,6 +159,14 @@ coach:
   home_title: "Stuck? Ask the coach"
   home_text: "A friendly AI coach that knows your checklist and explains things in plain words."
   draft_ready: "Your question is ready. Check it, then tap Send."
+
+# Short celebrations when something is done.
+celebrate:
+  proof: "Proof added. That's one more thing a lender can trust."
+  lesson: "Lesson done! It's on your lender summary now."
+  money: "Your draft financials are ready. That's a big step."
+  summary: "Your lender summary is ready to save or share."
+  section: "Section done. Keep going, you're doing well."
 
 # The tab bar at the bottom of every page.
 nav:

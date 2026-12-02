@@ -151,7 +151,7 @@ export default function Coach({ words, dbj }: Props) {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           maxLength={COACH_LIMITS.messageChars}
-          rows={2}
+          rows={3}
           placeholder={words.placeholder}
           disabled={busy || atLimit}
           className="min-h-12 flex-1 resize-none rounded-xl border-2 border-black/15 bg-white px-3 py-2 text-base disabled:opacity-50"

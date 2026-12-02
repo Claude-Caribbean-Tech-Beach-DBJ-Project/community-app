@@ -73,7 +73,7 @@ function ProgrammeList({
   return (
     <ul className="mt-3 flex flex-col gap-3">
       {programmes.map((p) => (
-        <li key={p.id} id={anchors ? `help-${p.id}` : undefined} className="scroll-mt-4 rounded-2xl bg-white p-4 ring-1 ring-black/10">
+        <li key={p.id} id={anchors ? `help-${p.id}` : undefined} className="card scroll-mt-4 p-4">
           <h3 className="text-lg font-semibold leading-snug">{p.name}</h3>
           <p className="mt-1 leading-relaxed">{p.helps_with}</p>
           <p className="mt-2 text-sm text-muted">{p.topics.map((t) => topics[t]).join(" · ")}</p>

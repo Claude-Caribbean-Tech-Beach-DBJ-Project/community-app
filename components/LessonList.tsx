@@ -40,7 +40,7 @@ function LessonLinks({ lessons, done, words }: { lessons: Lesson[]; done: string
         <li key={l.id}>
           <Link
             href={`/learn/${l.id}`}
-            className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-black/10"
+            className="card flex min-h-14 items-center justify-between gap-3 px-4 py-3"
           >
             <span className="font-semibold leading-snug">{l.title}</span>
             <span className="shrink-0 text-sm text-muted">

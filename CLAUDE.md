@@ -76,11 +76,11 @@ Keep dependencies few.
 
 ## Current milestone
 
-**Built and live on Vercel:** My loan-ready file (`/start`, `/file/guide`, `/file`), the lender summary (`/file/summary`), Learn the basics (`/learn`), Local help (`/help`) and the AI coach (`/coach`, `app/api/coach/route.ts`).
+**Built and live on Vercel** (https://community-app-three-lime.vercel.app): My loan-ready file (`/start`, `/file/guide`, `/file`), My money draft financials (`/file/money`, `/file/money/guide`), the lender summary (`/file/summary`, page 2 = draft financials), Learn the basics (`/learn`), Local help (`/help`) and the AI coach (`/coach`, `app/api/coach/route.ts`; also "Ask the coach about this" on every step). Bottom tab bar, celebrations (`lib/celebrate.ts`) and the warm look (colours in `app/globals.css`, icons in `components/icons.tsx`).
 
 **Next:** Milestone 2, My options (matching programmes and lenders by parish). See `docs/build-plan.md` → Status.
 
-- Logic lives in `lib/` (readiness, summary, recommend, coach) and is tested in `tests/`. The file lives on the phone (`lib/storage.ts`), shared by all screens through `lib/useLoanFile.ts`.
+- Logic lives in `lib/` (readiness, summary, recommend, coach, financials) and is tested in `tests/`. The file lives on the phone (`lib/storage.ts`), shared by all screens through `lib/useLoanFile.ts`.
 - The coach's hard cost cap is the spend limit on the Anthropic workspace; keys only in `.env.local` and Vercel.
 - Coaching is built fresh for this app (no PSB code, no named character; Ryan's decision, Dec 2).
 - The local dev server reads `content/` once at start: restart the preview after editing content.

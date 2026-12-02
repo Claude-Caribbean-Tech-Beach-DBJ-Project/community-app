@@ -17,6 +17,9 @@ export type SiteContent = {
     intro: string;
     start_button: string;
     continue_button: string;
+    badge: string;
+    features_title: string;
+    features: { href: string; icon: "file" | "money" | "learn" | "coach"; title: string; text: string }[];
     time: string;
     coming_soon: string;
   };
@@ -30,6 +33,7 @@ export type SiteContent = {
   help: HelpWords;
   coach: CoachWords;
   nav: { home: string; file: string; learn: string; coach: string };
+  celebrate: Record<"proof" | "lesson" | "money" | "summary" | "section", string>;
   dbj_contact: { name: string; phone: string; email: string; website: string };
 };
 

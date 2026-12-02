@@ -2,9 +2,11 @@
 // The answer buttons for one checklist item, plus its proof photos/files.
 // Used by both the walk-through and My file, so they always behave the same way.
 import { useEffect, useRef, useState } from "react";
+import { celebrate } from "@/lib/celebrate";
 import type { FileWords } from "@/lib/content";
 import { canTakeProof, itemStatus } from "@/lib/readiness";
 import { ProofTooBigError, type Proof } from "@/lib/storage";
+import { CameraIcon, CheckIcon, ClockIcon } from "./icons";
 import type { ChecklistItem, ItemChoice, ItemStatus, ReadinessContent } from "@/lib/types";
 
 type Props = {
@@ -19,9 +21,9 @@ type Props = {
 };
 
 const badgeStyle: Record<ItemStatus, string> = {
-  documented: "bg-brand text-white",
-  self_reported: "bg-amber-100 text-amber-900",
-  not_yet: "bg-black/5 text-muted",
+  documented: "bg-brand text-white pop",
+  self_reported: "bg-gold/25 text-gold-dark",
+  not_yet: "bg-coral/15 text-coral-dark",
   unanswered: "",
 };
 
@@ -63,6 +65,7 @@ export default function ItemAnswer({
     setSaving(true);
     try {
       await onAddProof(picked);
+      celebrate("proof");
     } catch (e) {
       setError(e instanceof ProofTooBigError ? words.proof_too_big : words.proof_failed);
     } finally {
@@ -71,7 +74,7 @@ export default function ItemAnswer({
   }
 
   const button = (active: boolean) =>
-    `min-h-13 w-full rounded-xl border-2 px-4 py-3 text-left text-base font-medium transition-colors ${
+    `flex min-h-13 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-base font-medium transition-colors ${
       active ? "border-brand bg-brand text-white" : "border-black/15 bg-white active:border-brand"
     }`;
 
@@ -91,6 +94,7 @@ export default function ItemAnswer({
                 picker.current?.click();
               }}
             >
+              <CameraIcon size={20} />
               {readiness.answers.have_proof}
             </button>
             <button
@@ -99,6 +103,7 @@ export default function ItemAnswer({
               className={button(pressed.no_proof)}
               onClick={() => onChoose("have", "no_proof")}
             >
+              <CheckIcon size={20} />
               {readiness.answers.have_no_proof}
             </button>
           </>
@@ -109,6 +114,7 @@ export default function ItemAnswer({
             className={button(pressed.no_proof)}
             onClick={() => onChoose("have", "no_proof")}
           >
+            <CheckIcon size={20} />
             {readiness.answers.have_no_photo}
           </button>
         )}
@@ -118,6 +124,7 @@ export default function ItemAnswer({
           className={button(pressed.not_yet)}
           onClick={() => onChoose("not_yet", "not_yet")}
         >
+          <ClockIcon size={20} />
           {readiness.answers.not_yet}
         </button>
       </div>

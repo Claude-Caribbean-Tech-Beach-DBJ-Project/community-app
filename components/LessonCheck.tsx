@@ -1,6 +1,7 @@
 "use client";
 // A lesson's quick check question and "Mark as done" (saved on the phone).
 import { useState } from "react";
+import { celebrate } from "@/lib/celebrate";
 import type { LearnWords } from "@/lib/content";
 import type { Lesson } from "@/lib/types";
 import { useLoanFile } from "@/lib/useLoanFile";
@@ -49,7 +50,10 @@ export default function LessonCheck({ lesson, words }: Props) {
         ) : (
           <button
             type="button"
-            onClick={() => markLessonDone(lesson.id)}
+            onClick={() => {
+              markLessonDone(lesson.id);
+              celebrate("lesson");
+            }}
             disabled={!right}
             className="min-h-12 w-full rounded-xl bg-brand px-6 text-lg font-semibold text-white disabled:opacity-40"
           >

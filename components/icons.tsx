@@ -105,6 +105,20 @@ export const CheckIcon = (p: IconProps) => (
   </Svg>
 );
 
+export const CameraIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M4 8h3l1.8-2.5h6.4L17 8h3v11H4z" />
+    <circle cx="12" cy="13.2" r="3.4" />
+  </Svg>
+);
+
+export const ClockIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.5V12l3 2" />
+  </Svg>
+);
+
 /** One icon per checklist group (readiness.yaml group ids). */
 export const groupIcons: Record<string, (p: IconProps) => React.ReactElement> = {
   business: ShopIcon,
